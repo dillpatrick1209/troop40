@@ -477,3 +477,36 @@ button.cal-num:hover { background: var(--khaki); }
 @media (max-width: 640px) {
   .lightbox-prev, .lightbox-next { top: auto; bottom: 1rem; transform: none; }
 }
+
+/* ----- First Eagle Scout band (home page) ----- */
+.heritage { background: var(--navy); color: #dfe5ee; }
+.heritage .container { display: grid; grid-template-columns: auto 1fr; gap: 2.5rem; align-items: center; }
+.heritage h2 { color: var(--white); }
+.heritage p { margin: 0; font-size: 1.08rem; max-width: 760px; }
+.heritage-badge {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--tan);
+  color: var(--navy);
+  font-family: "Rockwell", "Roboto Slab", "Georgia", serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  box-shadow: 0 0 0 6px rgba(200, 185, 143, 0.3), 0 0 0 12px rgba(200, 185, 143, 0.12);
+}
+.heritage-badge span { font-size: 2.1rem; letter-spacing: 0; line-height: 1; }
+@media (max-width: 640px) {
+  .heritage .container { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .heritage h2::after { margin-left: auto; margin-right: auto; }
+}
+
+/* ----- About page tables ----- */
+.table-heading { color: var(--navy); margin: 1.8rem 0 0.6rem; }
+table { table-layout: fixed; }
+.container > p + h2 { margin-top: 2.4rem; }

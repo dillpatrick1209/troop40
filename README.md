@@ -57,15 +57,13 @@ The build creates these (they aren't saved in the repo): `data/events.json`, `da
 
 ## Still to fill in
 
-Search and replace these across the pages (VS Code: Cmd + Shift + H):
+Search and replace this across the pages (VS Code: Cmd + Shift + H):
 
-| Placeholder                           | Replace with          |
-|---------------------------------------|-----------------------|
-| `Your Chartered Organization`         | your charter org      |
-| `troop40@example.com`                 | your troop email      |
-| `Your Meeting Place, 123 Main Street` | your meeting location |
+| Placeholder           | Replace with     |
+|-----------------------|------------------|
+| `troop40@example.com` | your troop email |
 
-Also fill in the founding year, Eagle Scout count, troop history and adult leader names on the About page. Replace the three sample events (Winter Campout, Food Drive, Court of Honor) in Pages CMS.
+Also fill in the founding year (`19XX`) and Eagle Scout count (`XX`) on the About page. Replace the three sample events (Winter Campout, Food Drive, Court of Honor) in Pages CMS.
 
 ## Custom domain (later)
 
