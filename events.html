@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events | Troop 40</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="container nav-bar" aria-label="Main">
+      <a href="index.html" class="brand">Troop 40<small>Rockville Centre, NY</small></a>
+      <button class="nav-toggle" aria-expanded="false" aria-label="Open menu">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="events.html" aria-current="page">Events</a></li>
+        <li><a href="join.html">Join Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Upcoming Events</h1>
+        <p>Campouts, service projects and more</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <!-- Copy one <div class="event"> block per event. -->
+        <div class="event">
+          <div class="event-date"><span class="month">Jan</span><span class="day">16</span></div>
+          <div>
+            <h3>Winter Campout</h3>
+            <p>Your State Park &middot; Sign-up deadline Jan 6 &middot; Cold-weather gear list handed out at meetings.</p>
+          </div>
+        </div>
+        <div class="event">
+          <div class="event-date"><span class="month">Feb</span><span class="day">7</span></div>
+          <div>
+            <h3>Food Drive Service Project</h3>
+            <p>Community Food Pantry &middot; 9 AM&ndash;12 PM &middot; Class B uniform.</p>
+          </div>
+        </div>
+        <div class="event">
+          <div class="event-date"><span class="month">Mar</span><span class="day">13</span></div>
+          <div>
+            <h3>Court of Honor</h3>
+            <p>Meeting hall &middot; 7 PM &middot; Families welcome. Potluck dessert.</p>
+          </div>
+        </div>
+
+        <!-- Optional: embed a shared Google Calendar.
+             In Google Calendar: Settings > your calendar > "Integrate calendar" > copy the embed code,
+             then paste the src URL below and remove the comment markers.
+        <h2 style="margin-top:2rem">Troop Calendar</h2>
+        <iframe class="calendar-embed" src="PASTE_GOOGLE_CALENDAR_EMBED_URL_HERE"></iframe>
+        -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Troop 40</h4>
+        <p>Chartered by Your Chartered Organization<br>Theodore Roosevelt Council, Scouting America</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p><a href="mailto:troop40@example.com">troop40@example.com</a></p>
+      </div>
+      <div>
+        <h4>Links</h4>
+        <p><a href="https://www.scouting.org" target="_blank" rel="noopener">Scouting America</a><br>
+           <a href="join.html">Join Us</a></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">&copy; <span id="year"></span> Troop 40. All rights reserved.</div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
