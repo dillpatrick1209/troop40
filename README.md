@@ -1,58 +1,78 @@
 # Troop 40 Website
 
-A simple static website (plain HTML + CSS, no build step) hosted free on GitHub Pages.
+The website for Troop 40, Rockville Centre, NY. It's plain HTML, CSS and JavaScript, hosted free on GitHub Pages.
 
-## Files
+Events, photos and the home page slideshow are managed with **[Pages CMS](https://app.pagescms.org)**, a free website that gives you simple forms instead of code. Every save updates the live site about a minute later.
+
+## Adding events and photos
+
+1. Go to **https://app.pagescms.org** and sign in with GitHub.
+2. Open the **troop40** repo.
+
+**Add an upcoming event:** **Events** > **Add an entry**. Fill in the name, type, date, times, location and details, then **Save**.
+- Leave *Start time* blank for all-day events such as campouts.
+- Fill in *Last day* only for multi-day trips.
+- The event appears on the Calendar page, on the home page's "Coming Up" list, and in the calendar families subscribe to.
+
+**After an event:** open it again, upload **Photos** and write a short **Recap**, then **Save**. Once the event's date has passed it moves to the **Past Events** page automatically, with its photos.
+
+**Change the home page slideshow:** **Home page slideshow** > add or remove photos > **Save**. Wide (landscape) photos look best.
+
+Photos can come straight from a phone. On each save, the site automatically shrinks large photos and removes their hidden location (GPS) data.
+
+**Youth Protection:** use first names only, and post photos only of scouts whose parents have given permission.
+
+To let other leaders help, add them on GitHub (repo **Settings > Collaborators**). They'll need a free GitHub account.
+
+## One-time setup
+
+1. GitHub: repo **Settings > Pages > Build and deployment > Source: GitHub Actions**.
+2. **Actions** tab > **Build and deploy site** > **Run workflow** (only needed the first time).
+3. The site is live at `https://dillpatrick1209.github.io/troop40/`.
+
+## How it works
 
 ```
-index.html     Home page
-about.html     Troop history + adult leaders
-events.html    Upcoming events (optional Google Calendar embed)
-join.html      How to join + contact
-css/styles.css All styling (colors are at the top)
-js/main.js     Mobile menu + footer year
-images/        Put photos here (add hero.jpg for the home page banner)
+content/events/*.json     One file per event (written by Pages CMS)
+content/slideshow.json    Home page slideshow photos (written by Pages CMS)
+images/uploads/           Uploaded photos
+.pages.yml                The Pages CMS forms (fields, labels, photo folder)
+scripts/build.py          Turns content/ into the files the site reads
+.github/workflows/deploy.yml  Runs the build and publishes the site on every save
+
+index.html        Home page (slideshow + next 3 events)
+events.html       Calendar: month view, upcoming events, subscribe links
+past-events.html  Past events with photo galleries
+about.html        Troop history + adult leaders
+join.html         How to join, parent FAQ, contact
+css/styles.css    All styling (colors are at the top)
+js/main.js        Calendar, galleries, slideshow, mobile menu
 ```
 
-## 1. Customize
+The build creates these (they aren't saved in the repo): `data/events.json`, `data/slideshow.json`, `calendar.ics` (the subscribable calendar feed), `data/ics/` (one "add to calendar" file per event) and `images/thumbs/` (small gallery copies of photos).
 
-Troop number (40), town (Rockville Centre, NY) and council (Theodore Roosevelt Council) are already filled in. Search and replace the remaining placeholders across all files (in VS Code: Ctrl/Cmd + Shift + H):
+**Preview on your computer:** run `python3 scripts/build.py`, then in VS Code right-click `index.html` > "Open with Live Server". (Optional: `pip install pillow` first, so the build also makes thumbnails.)
 
-| Placeholder                    | Replace with            |
-|--------------------------------|-------------------------|
-| `Your Chartered Organization`  | your charter org        |
-| `troop40@example.com`          | your troop email        |
+**Pull before you edit locally.** Pages CMS saves straight to GitHub, so in VS Code click **Sync Changes** before making your own edits.
+
+## Still to fill in
+
+Search and replace these across the pages (VS Code: Cmd + Shift + H):
+
+| Placeholder                           | Replace with          |
+|---------------------------------------|-----------------------|
+| `Your Chartered Organization`         | your charter org      |
+| `troop40@example.com`                 | your troop email      |
 | `Your Meeting Place, 123 Main Street` | your meeting location |
 
-Then edit the text on each page. Add a wide photo named `images/hero.jpg` for the home-page banner.
+Also fill in the founding year, Eagle Scout count, troop history and adult leader names on the About page. Replace the three sample events (Winter Campout, Food Drive, Court of Honor) in Pages CMS.
 
-Preview locally: in VS Code install the "Live Server" extension, right-click `index.html` > "Open with Live Server".
-
-## 2. Publish on GitHub Pages
-
-```bash
-git init
-git add .
-git commit -m "Initial troop website"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/troop40.git
-git push -u origin main
-```
-
-(Create the empty repo on github.com first: New repository > name it e.g. `troop40` > Public.)
-
-Then on GitHub: **Settings > Pages > Build and deployment > Source: Deploy from a branch > Branch: main / (root) > Save.**
-
-After a minute the site is live at `https://YOUR-USERNAME.github.io/troop40/`.
-
-Tip: if you create a GitHub organization for the troop (e.g. `troop40-scouts`) instead of using your personal account, other leaders can help maintain it and the site survives leader turnover.
-
-## 3. Add your custom domain (later)
+## Custom domain (later)
 
 1. Buy the domain from any registrar.
-2. GitHub: **Settings > Pages > Custom domain**, enter `www.yourtroop.org`, Save. (This creates a `CNAME` file in the repo; keep it.)
+2. GitHub: **Settings > Pages > Custom domain**, enter `www.yourtroop.org`, Save.
 3. At your registrar's DNS settings add:
-   - `CNAME` record: `www` → `YOUR-USERNAME.github.io`
+   - `CNAME` record: `www` → `dillpatrick1209.github.io`
    - Four `A` records for `@` (the bare domain):
      `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
 4. Wait for DNS (minutes to a few hours), then tick **Enforce HTTPS** on the Pages settings page.
@@ -64,3 +84,4 @@ Recommended: verify the domain under your GitHub account settings (Pages > Add a
 - Follow Youth Protection guidelines: don't post scouts' full names, home addresses or schools; use first names only and get parent permission for photos.
 - The official Scouting America logos and fleur-de-lis are trademarks. Check your council's brand guidelines before adding them.
 - Use a shared troop email rather than a leader's personal one.
+- Consider a GitHub organization for the troop (e.g. `troop40-scouts`) so the site survives leader turnover.

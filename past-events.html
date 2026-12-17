@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Past Events | Troop 40</title>
+  <meta name="theme-color" content="#2f4f3a">
+  <meta property="og:title" content="Troop 40 | Rockville Centre, NY">
+  <meta property="og:description" content="Scouting America Troop 40 of Rockville Centre, NY: camping, leadership, service and adventure for youth ages 11-17.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="container nav-bar" aria-label="Main">
+      <a href="index.html" class="brand">Troop 40<small>Rockville Centre, NY</small></a>
+      <button class="nav-toggle" aria-expanded="false" aria-label="Open menu">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="events.html">Calendar</a></li>
+        <li><a href="past-events.html" aria-current="page">Past Events</a></li>
+        <li><a href="join.html">Join Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <h1>Past Events</h1>
+        <p>Photos and stories from our adventures</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div id="year-filter" class="year-filter" hidden></div>
+        <div id="past-list"><p class="loading">Loading past events&hellip;</p></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button type="button" class="lightbox-close" aria-label="Close photo viewer">&times;</button>
+    <button type="button" class="lightbox-prev" aria-label="Previous photo">&#8249;</button>
+    <figure>
+      <img alt="">
+      <figcaption></figcaption>
+    </figure>
+    <button type="button" class="lightbox-next" aria-label="Next photo">&#8250;</button>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Troop 40</h4>
+        <p>Chartered by Your Chartered Organization<br>Theodore Roosevelt Council, Scouting America</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p><a href="mailto:troop40@example.com">troop40@example.com</a></p>
+      </div>
+      <div>
+        <h4>Links</h4>
+        <p><a href="https://www.scouting.org" target="_blank" rel="noopener">Scouting America</a><br>
+           <a href="join.html">Join Us</a></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">&copy; <span id="year"></span> Troop 40. All rights reserved.</div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

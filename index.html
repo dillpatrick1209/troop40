@@ -22,7 +22,8 @@
       <ul class="nav-links">
         <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="events.html">Events</a></li>
+        <li><a href="events.html">Calendar</a></li>
+        <li><a href="past-events.html">Past Events</a></li>
         <li><a href="join.html">Join Us</a></li>
       </ul>
     </nav>
@@ -30,6 +31,7 @@
 
   <main id="main">
     <section class="hero">
+      <div class="hero-slides" aria-hidden="true"></div>
       <div class="container">
         <span class="eyebrow">Scouting America &middot; Rockville Centre, NY</span>
         <h1>Adventure Starts Here</h1>
@@ -37,6 +39,9 @@
         <a href="join.html" class="btn">Join the Troop</a>
         <a href="events.html" class="btn secondary">See Upcoming Events</a>
       </div>
+      <button type="button" class="hero-pause" aria-label="Pause slideshow" aria-pressed="false" hidden>
+        <span class="icon-pause" aria-hidden="true">&#10074;&#10074;</span><span class="icon-play" aria-hidden="true">&#9654;</span>
+      </button>
     </section>
 
     <section>
@@ -83,9 +88,9 @@
       <div class="container">
         <h2>Coming Up</h2>
         <p class="section-intro">A few of the next things on the troop calendar.</p>
-        <!-- Filled in automatically from events.html by js/main.js -->
+        <!-- Filled in by js/main.js from the events added in Pages CMS -->
         <div id="upcoming-preview"></div>
-        <p class="center"><a href="events.html" class="btn">See All Events</a></p>
+        <p class="center"><a href="events.html" class="btn">See the Full Calendar</a></p>
       </div>
     </section>
 

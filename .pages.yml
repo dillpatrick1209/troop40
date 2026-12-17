@@ -1,0 +1,244 @@
+# Pages CMS configuration: https://pagescms.org/docs/
+# Sign in at https://app.pagescms.org with GitHub and open this repo to get
+# simple forms for adding events, photos and the home page slideshow.
+# Every save is a commit; the site rebuilds itself about a minute later.
+
+media:
+  input: images/uploads
+  output: /images/uploads
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+
+content:
+  - name: events
+    label: Events
+    type: collection
+    path: content/events
+    format: json
+    filename: "{fields.date}-{primary}.json"
+    view:
+      fields: [title, date, category]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Event name
+        type: string
+        required: true
+      - name: category
+        label: Type
+        type: select
+        options:
+          values: [Campout, Service Project, Troop Meeting, Court of Honor, Fundraiser, High Adventure, Other]
+      - name: date
+        label: Date
+        description: The day it happens. For a multi-day trip, the first day.
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: end_date
+        label: Last day (multi-day events only)
+        description: Leave blank for one-day events.
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+      - name: start_time
+        label: Start time
+        description: Leave blank for all-day events such as campouts.
+        type: select
+        options:
+          placeholder: All day
+          values:
+          - { value: "05:00", label: "5:00 AM" }
+          - { value: "05:15", label: "5:15 AM" }
+          - { value: "05:30", label: "5:30 AM" }
+          - { value: "05:45", label: "5:45 AM" }
+          - { value: "06:00", label: "6:00 AM" }
+          - { value: "06:15", label: "6:15 AM" }
+          - { value: "06:30", label: "6:30 AM" }
+          - { value: "06:45", label: "6:45 AM" }
+          - { value: "07:00", label: "7:00 AM" }
+          - { value: "07:15", label: "7:15 AM" }
+          - { value: "07:30", label: "7:30 AM" }
+          - { value: "07:45", label: "7:45 AM" }
+          - { value: "08:00", label: "8:00 AM" }
+          - { value: "08:15", label: "8:15 AM" }
+          - { value: "08:30", label: "8:30 AM" }
+          - { value: "08:45", label: "8:45 AM" }
+          - { value: "09:00", label: "9:00 AM" }
+          - { value: "09:15", label: "9:15 AM" }
+          - { value: "09:30", label: "9:30 AM" }
+          - { value: "09:45", label: "9:45 AM" }
+          - { value: "10:00", label: "10:00 AM" }
+          - { value: "10:15", label: "10:15 AM" }
+          - { value: "10:30", label: "10:30 AM" }
+          - { value: "10:45", label: "10:45 AM" }
+          - { value: "11:00", label: "11:00 AM" }
+          - { value: "11:15", label: "11:15 AM" }
+          - { value: "11:30", label: "11:30 AM" }
+          - { value: "11:45", label: "11:45 AM" }
+          - { value: "12:00", label: "12:00 PM" }
+          - { value: "12:15", label: "12:15 PM" }
+          - { value: "12:30", label: "12:30 PM" }
+          - { value: "12:45", label: "12:45 PM" }
+          - { value: "13:00", label: "1:00 PM" }
+          - { value: "13:15", label: "1:15 PM" }
+          - { value: "13:30", label: "1:30 PM" }
+          - { value: "13:45", label: "1:45 PM" }
+          - { value: "14:00", label: "2:00 PM" }
+          - { value: "14:15", label: "2:15 PM" }
+          - { value: "14:30", label: "2:30 PM" }
+          - { value: "14:45", label: "2:45 PM" }
+          - { value: "15:00", label: "3:00 PM" }
+          - { value: "15:15", label: "3:15 PM" }
+          - { value: "15:30", label: "3:30 PM" }
+          - { value: "15:45", label: "3:45 PM" }
+          - { value: "16:00", label: "4:00 PM" }
+          - { value: "16:15", label: "4:15 PM" }
+          - { value: "16:30", label: "4:30 PM" }
+          - { value: "16:45", label: "4:45 PM" }
+          - { value: "17:00", label: "5:00 PM" }
+          - { value: "17:15", label: "5:15 PM" }
+          - { value: "17:30", label: "5:30 PM" }
+          - { value: "17:45", label: "5:45 PM" }
+          - { value: "18:00", label: "6:00 PM" }
+          - { value: "18:15", label: "6:15 PM" }
+          - { value: "18:30", label: "6:30 PM" }
+          - { value: "18:45", label: "6:45 PM" }
+          - { value: "19:00", label: "7:00 PM" }
+          - { value: "19:15", label: "7:15 PM" }
+          - { value: "19:30", label: "7:30 PM" }
+          - { value: "19:45", label: "7:45 PM" }
+          - { value: "20:00", label: "8:00 PM" }
+          - { value: "20:15", label: "8:15 PM" }
+          - { value: "20:30", label: "8:30 PM" }
+          - { value: "20:45", label: "8:45 PM" }
+          - { value: "21:00", label: "9:00 PM" }
+          - { value: "21:15", label: "9:15 PM" }
+          - { value: "21:30", label: "9:30 PM" }
+          - { value: "21:45", label: "9:45 PM" }
+          - { value: "22:00", label: "10:00 PM" }
+          - { value: "22:15", label: "10:15 PM" }
+          - { value: "22:30", label: "10:30 PM" }
+          - { value: "22:45", label: "10:45 PM" }
+          - { value: "23:00", label: "11:00 PM" }
+          - { value: "23:15", label: "11:15 PM" }
+          - { value: "23:30", label: "11:30 PM" }
+          - { value: "23:45", label: "11:45 PM" }
+      - name: end_time
+        label: End time
+        type: select
+        options:
+          placeholder: Not set
+          values:
+          - { value: "05:00", label: "5:00 AM" }
+          - { value: "05:15", label: "5:15 AM" }
+          - { value: "05:30", label: "5:30 AM" }
+          - { value: "05:45", label: "5:45 AM" }
+          - { value: "06:00", label: "6:00 AM" }
+          - { value: "06:15", label: "6:15 AM" }
+          - { value: "06:30", label: "6:30 AM" }
+          - { value: "06:45", label: "6:45 AM" }
+          - { value: "07:00", label: "7:00 AM" }
+          - { value: "07:15", label: "7:15 AM" }
+          - { value: "07:30", label: "7:30 AM" }
+          - { value: "07:45", label: "7:45 AM" }
+          - { value: "08:00", label: "8:00 AM" }
+          - { value: "08:15", label: "8:15 AM" }
+          - { value: "08:30", label: "8:30 AM" }
+          - { value: "08:45", label: "8:45 AM" }
+          - { value: "09:00", label: "9:00 AM" }
+          - { value: "09:15", label: "9:15 AM" }
+          - { value: "09:30", label: "9:30 AM" }
+          - { value: "09:45", label: "9:45 AM" }
+          - { value: "10:00", label: "10:00 AM" }
+          - { value: "10:15", label: "10:15 AM" }
+          - { value: "10:30", label: "10:30 AM" }
+          - { value: "10:45", label: "10:45 AM" }
+          - { value: "11:00", label: "11:00 AM" }
+          - { value: "11:15", label: "11:15 AM" }
+          - { value: "11:30", label: "11:30 AM" }
+          - { value: "11:45", label: "11:45 AM" }
+          - { value: "12:00", label: "12:00 PM" }
+          - { value: "12:15", label: "12:15 PM" }
+          - { value: "12:30", label: "12:30 PM" }
+          - { value: "12:45", label: "12:45 PM" }
+          - { value: "13:00", label: "1:00 PM" }
+          - { value: "13:15", label: "1:15 PM" }
+          - { value: "13:30", label: "1:30 PM" }
+          - { value: "13:45", label: "1:45 PM" }
+          - { value: "14:00", label: "2:00 PM" }
+          - { value: "14:15", label: "2:15 PM" }
+          - { value: "14:30", label: "2:30 PM" }
+          - { value: "14:45", label: "2:45 PM" }
+          - { value: "15:00", label: "3:00 PM" }
+          - { value: "15:15", label: "3:15 PM" }
+          - { value: "15:30", label: "3:30 PM" }
+          - { value: "15:45", label: "3:45 PM" }
+          - { value: "16:00", label: "4:00 PM" }
+          - { value: "16:15", label: "4:15 PM" }
+          - { value: "16:30", label: "4:30 PM" }
+          - { value: "16:45", label: "4:45 PM" }
+          - { value: "17:00", label: "5:00 PM" }
+          - { value: "17:15", label: "5:15 PM" }
+          - { value: "17:30", label: "5:30 PM" }
+          - { value: "17:45", label: "5:45 PM" }
+          - { value: "18:00", label: "6:00 PM" }
+          - { value: "18:15", label: "6:15 PM" }
+          - { value: "18:30", label: "6:30 PM" }
+          - { value: "18:45", label: "6:45 PM" }
+          - { value: "19:00", label: "7:00 PM" }
+          - { value: "19:15", label: "7:15 PM" }
+          - { value: "19:30", label: "7:30 PM" }
+          - { value: "19:45", label: "7:45 PM" }
+          - { value: "20:00", label: "8:00 PM" }
+          - { value: "20:15", label: "8:15 PM" }
+          - { value: "20:30", label: "8:30 PM" }
+          - { value: "20:45", label: "8:45 PM" }
+          - { value: "21:00", label: "9:00 PM" }
+          - { value: "21:15", label: "9:15 PM" }
+          - { value: "21:30", label: "9:30 PM" }
+          - { value: "21:45", label: "9:45 PM" }
+          - { value: "22:00", label: "10:00 PM" }
+          - { value: "22:15", label: "10:15 PM" }
+          - { value: "22:30", label: "10:30 PM" }
+          - { value: "22:45", label: "10:45 PM" }
+          - { value: "23:00", label: "11:00 PM" }
+          - { value: "23:15", label: "11:15 PM" }
+          - { value: "23:30", label: "11:30 PM" }
+          - { value: "23:45", label: "11:45 PM" }
+      - name: location
+        label: Location
+        type: string
+      - name: details
+        label: Details
+        description: What scouts and families need to know before the event. Shown on the Events page.
+        type: text
+      - name: recap
+        label: Recap (after the event)
+        description: A few sentences about how it went. Shown on the Past Events page.
+        type: text
+      - name: photos
+        label: Photos
+        description: Shown on the Past Events page once the event is over. Use first names only, and only post scouts whose parents have given permission.
+        type: image
+        options:
+          multiple: true
+
+  - name: slideshow
+    label: Home page slideshow
+    type: file
+    path: content/slideshow.json
+    format: json
+    fields:
+      - name: photos
+        label: Slideshow photos
+        description: These fade one into the next behind "Adventure Starts Here" on the home page. Wide (landscape) photos work best.
+        type: image
+        options:
+          multiple: true
