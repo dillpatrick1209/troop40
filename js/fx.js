@@ -1,5 +1,5 @@
 // Visual effects for the Troop 40 site: scroll reveals, campfire sparks,
-// tilting cards, button ripples, and the Scout Law description pop-ups.
+// tilting cards, button ripples, and the Scout Law description window.
 // Anyone whose device asks for reduced motion gets a still version.
 (() => {
   "use strict";
@@ -174,58 +174,59 @@
     });
   }
 
-  // ---------- Scout Law: description pop-up ----------
+  // ---------- Scout Law: description window that opens under the traits ----------
   function initScoutLaw() {
     const wrap = $(".law-wrap");
     if (!wrap) return;
-    const pop = document.createElement("div");
-    pop.className = "law-pop";
-    pop.id = "law-pop";
-    pop.hidden = true;
-    pop.tabIndex = -1;
-    pop.setAttribute("role", "dialog");
-    pop.setAttribute("aria-labelledby", "law-pop-title");
-    pop.innerHTML = '<button type="button" class="law-pop-close" aria-label="Close">&times;</button>' +
-      '<p class="law-pop-kicker">A Scout is</p><h3 id="law-pop-title"></h3><div class="law-pop-body"></div>';
-    wrap.appendChild(pop);
-    const title = $("h3", pop);
-    const body = $(".law-pop-body", pop);
+    const panel = document.createElement("div");
+    panel.className = "law-panel";
+    panel.id = "law-panel";
+    panel.innerHTML =
+      '<div class="law-panel-inner"><div class="law-panel-card" role="region" aria-labelledby="law-panel-title">' +
+      '<button type="button" class="law-panel-close" aria-label="Close description">&times;</button>' +
+      '<div class="law-panel-content" aria-live="polite"><p class="law-panel-kicker">A Scout is</p>' +
+      '<h3 id="law-panel-title"></h3><div class="law-panel-body"></div></div></div></div>';
+    wrap.appendChild(panel);
+    const card = $(".law-panel-card", panel);
+    const content = $(".law-panel-content", panel);
+    const title = $("h3", panel);
+    const body = $(".law-panel-body", panel);
     let current = null;
-    let hideTimer = 0;
 
-    // Put the pop-up under the trait, kept inside the page width, with its arrow on the trait
-    function place(btn) {
-      const w = wrap.getBoundingClientRect();
+    // Point the window's arrow at the chosen trait
+    function aim(btn) {
       const b = btn.getBoundingClientRect();
-      const center = b.left - w.left + b.width / 2;
-      const left = Math.max(0, Math.min(center - pop.offsetWidth / 2, w.width - pop.offsetWidth));
-      pop.style.left = `${left}px`;
-      pop.style.top = `${b.bottom - w.top + 14}px`;
-      pop.style.setProperty("--arrow-x", `${center - left}px`);
+      card.style.setProperty("--arrow-x", `${b.left + b.width / 2 - wrap.getBoundingClientRect().left}px`);
     }
 
     function open(btn) {
-      clearTimeout(hideTimer);
+      const wasOpen = Boolean(current);
       if (current) current.setAttribute("aria-expanded", "false");
       current = btn;
       btn.setAttribute("aria-expanded", "true");
-      const li = btn.closest("li");
-      const name = $(".label", btn).textContent.trim();
-      title.textContent = "";
-      [...name].forEach((ch, i) => {
-        const span = document.createElement("span");
-        span.textContent = ch;
-        span.style.setProperty("--i", i);
-        title.appendChild(span);
-      });
-      const desc = $(".trait-desc", li);
+      title.textContent = $(".label", btn).textContent.trim();
+      const desc = $(".trait-desc", btn.closest("li"));
       body.innerHTML = desc ? desc.innerHTML : "";
-      pop.hidden = false;
-      pop.classList.remove("closing", "show");
-      place(btn);
-      void pop.offsetWidth; // restart the pop-in animation
-      pop.classList.add("show");
-      pop.focus({ preventScroll: true });
+      if (wasOpen) {
+        aim(btn); // the arrow glides over to the new trait
+      } else {
+        card.classList.add("snap"); // on first open the arrow starts on the trait
+        aim(btn);
+        void card.offsetWidth;
+        card.classList.remove("snap");
+      }
+      content.classList.remove("swap");
+      void content.offsetWidth; // restart the fade for the new text
+      content.classList.add("swap");
+      panel.classList.add("open");
+      // If the window opens past the bottom of the screen, scroll just enough to show it
+      if (!wasOpen) {
+        setTimeout(() => {
+          if (current !== btn) return;
+          const over = panel.getBoundingClientRect().bottom - window.innerHeight;
+          if (over > 0) window.scrollBy({ top: over + 16, behavior: reduce ? "auto" : "smooth" });
+        }, reduce ? 0 : 470);
+      }
     }
 
     function close(returnFocus) {
@@ -233,9 +234,7 @@
       const btn = current;
       current = null;
       btn.setAttribute("aria-expanded", "false");
-      pop.classList.remove("show");
-      pop.classList.add("closing");
-      hideTimer = setTimeout(() => { pop.hidden = true; }, reduce ? 0 : 200);
+      panel.classList.remove("open");
       if (returnFocus) btn.focus();
     }
 
@@ -246,11 +245,10 @@
         else open(btn);
         return;
       }
-      if (e.target.closest(".law-pop-close")) close(true);
+      if (e.target.closest(".law-panel-close")) close(true);
     });
-    document.addEventListener("click", (e) => { if (current && !wrap.contains(e.target)) close(false); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && current) close(true); });
-    window.addEventListener("resize", () => { if (current) place(current); });
+    window.addEventListener("resize", () => { if (current) aim(current); });
   }
 
   initScroll();

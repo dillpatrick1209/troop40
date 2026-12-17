@@ -692,7 +692,6 @@ h2::after { transition: width .8s var(--ease-out) .35s; }
 /* ----- Scout Law: a trait turns blue on hover and opens its description on click ----- */
 .law { gap: .55rem; }
 .law-hint { color: var(--muted); font-weight: 400; font-size: .95rem; margin-left: .3rem; }
-.law-wrap { position: relative; }
 .law li { --fill: var(--green); }
 .law-trait {
   padding: .45em .9em;
@@ -728,42 +727,52 @@ h2::after { transition: width .8s var(--ease-out) .35s; }
   .law-trait { padding-inline: .65em; }
 }
 
-/* Description pop-up */
-.law-pop {
-  position: absolute; z-index: 20;
-  width: min(380px, 100%);
-  padding: 1.3rem 1.4rem 1.25rem;
+/* Description window that slides open underneath the traits */
+.law-panel {
+  display: grid; grid-template-rows: 0fr;
+  transition: grid-template-rows .45s var(--ease-out);
+}
+.law-panel.open { grid-template-rows: 1fr; }
+.law-panel-inner {
+  min-height: 0; overflow: hidden;
+  margin: 0 -12px; padding: 0 12px; /* room for the window's shadow */
+  visibility: hidden; transition: visibility 0s .45s;
+}
+.law-panel.open .law-panel-inner { visibility: visible; transition: none; }
+.law-panel-card {
+  position: relative;
+  margin: 22px 0 26px;
+  padding: 1.25rem 3.5rem 1.4rem 1.5rem;
   background: var(--white);
-  border-top: 6px solid var(--blue);
-  border-radius: 16px;
-  box-shadow: 0 26px 60px -14px rgba(20, 30, 25, .45), 0 0 0 1px rgba(0, 0, 0, .04);
-  transform-origin: var(--arrow-x, 50%) -10px;
+  border-top: 5px solid var(--blue);
+  border-radius: 14px;
+  box-shadow: 0 14px 30px -18px rgba(20, 30, 25, .5);
+  opacity: 0; transform: translateY(-10px);
+  transition: opacity .35s var(--ease-out), transform .45s var(--ease-out);
 }
-.law-pop:focus { outline: none; }
-.law-pop.show { animation: pop-in .5s cubic-bezier(.2, 1.4, .4, 1) both; }
-.law-pop.closing { animation: pop-out .2s ease-in both; }
-.law-pop::before {
-  content: ""; position: absolute; top: -12px; left: var(--arrow-x, 50%); z-index: -1;
-  width: 16px; height: 16px; border-radius: 3px;
-  background: var(--blue);
-  transform: translateX(-50%) rotate(45deg);
+.law-panel.open .law-panel-card { opacity: 1; transform: none; }
+/* Little arrow pointing up at the chosen trait, when all twelve are on one line */
+.law-panel-card::before {
+  content: ""; position: absolute; top: -14px; left: var(--arrow-x, 50%);
+  border: 9px solid transparent; border-top: 0; border-bottom-color: var(--blue);
+  transform: translateX(-50%);
+  transition: left .45s var(--ease-out);
 }
-@keyframes pop-in { from { opacity: 0; transform: translateY(-12px) scale(.8); } }
-@keyframes pop-out { to { opacity: 0; transform: translateY(-8px) scale(.9); } }
-.law-pop-kicker { margin: 0; color: var(--muted); font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-.law-pop h3 { margin: .1rem 0 .55rem; color: var(--blue); font-size: 1.8rem; }
-.law-pop h3 span { display: inline-block; white-space: pre; }
-.law-pop.show h3 span { animation: letter-in .55s var(--spring) backwards; animation-delay: calc(.1s + var(--i) * .035s); }
-@keyframes letter-in { from { opacity: 0; transform: translateY(14px) scale(.6); } }
-.law-pop-body p { margin: 0; animation: fade-in .5s ease .25s backwards; }
-.law-pop-close {
-  position: absolute; top: .55rem; right: .6rem;
+.law-panel-card.snap::before { transition: none; }
+@media (max-width: 979px) { .law-panel-card::before { display: none; } }
+.law-panel-kicker { margin: 0; color: var(--muted); font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.law-panel h3 { margin: .1rem 0 .45rem; color: var(--blue); font-size: 1.7rem; }
+.law-panel-body { max-width: 70ch; }
+.law-panel-content.swap { animation: law-swap .45s var(--ease-out); }
+@keyframes law-swap { from { opacity: 0; transform: translateY(6px); } }
+.law-panel-close {
+  position: absolute; top: .75rem; right: .8rem;
   width: 2rem; height: 2rem; border: 0; border-radius: 50%;
   background: #f1ede2; color: var(--text);
   font-size: 1.3rem; line-height: 1; cursor: pointer;
-  transition: transform .3s var(--spring), background-color .2s;
+  transition: transform .3s var(--ease-out), background-color .2s;
 }
-.law-pop-close:hover { transform: rotate(90deg); background: #e6e0cf; }
+.law-panel-close:hover { transform: rotate(90deg); background: #e6e0cf; }
 
 /* ----- Cards tilt toward the mouse, with a glare ----- */
 .card { position: relative; overflow: hidden; }
