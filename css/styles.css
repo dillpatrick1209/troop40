@@ -6,6 +6,7 @@
   --khaki: #e9e1cc;
   --tan: #c8b98f;
   --navy: #1d2f4a;
+  --blue: #1f62c7;
   --red: #a63a2b;
   --text: #222;
   --muted: #5c5c5c;
@@ -688,90 +689,43 @@ h2::after { transition: width .8s var(--ease-out) .35s; }
   70%, 100% { box-shadow: 0 0 0 16px rgba(255, 255, 255, 0); }
 }
 
-/* ----- Scout Law: water rises inside each trait ----- */
-.law { gap: .7rem; }
+/* ----- Scout Law: a trait turns blue on hover and opens its description on click ----- */
+.law { gap: .55rem; }
 .law-hint { color: var(--muted); font-weight: 400; font-size: .95rem; margin-left: .3rem; }
 .law-wrap { position: relative; }
+.law li { --fill: var(--green); }
 .law-trait {
-  --py: .5rem;
-  position: relative; overflow: hidden; isolation: isolate;
-  padding: var(--py) 1.15rem;
+  padding: .45em .9em;
   border: 2px solid var(--fill); border-radius: 999px;
   background: var(--white); color: var(--fill);
-  font: inherit; font-weight: 800; letter-spacing: .01em; line-height: 1.5;
-  cursor: pointer;
-  transition: color .35s ease .2s, transform .3s var(--spring), box-shadow .35s;
-}
-.law li { --fill: var(--green); }
-.law-trait::before, .law-trait::after {
-  content: ""; position: absolute; left: -2px; right: -2px; bottom: 0; z-index: -1;
-  height: 0;
-  -webkit-mask: linear-gradient(#000 0 0) bottom / 100% calc(100% - 9px) no-repeat, var(--wave) 0 0 / 38px 9px repeat-x;
-  mask: linear-gradient(#000 0 0) bottom / 100% calc(100% - 9px) no-repeat, var(--wave) 0 0 / 38px 9px repeat-x;
-}
-/* Main water, with bubbles drifting up through it */
-.law-trait::before {
-  background:
-    radial-gradient(circle, rgba(255, 255, 255, .5) 0 1.6px, transparent 2.2px) 0 0 / 23px 29px,
-    radial-gradient(circle, rgba(255, 255, 255, .35) 0 1.2px, transparent 1.8px) 9px 13px / 31px 37px,
-    var(--fill);
-  transition: height 1s cubic-bezier(.25, .9, .3, 1.08);
-  animation: water-wave 1.3s linear infinite, bubbles 2.2s linear infinite;
-}
-/* A lighter wave just ahead of the water line, for depth (kept under the main water) */
-.law-trait::after {
-  z-index: -2;
-  background: var(--fill);
-  opacity: .4;
-  transition: height .8s cubic-bezier(.25, .9, .3, 1.08);
-  animation: water-wave 2s linear infinite reverse;
-}
-.law-trait:is(:hover, :focus-visible, [aria-expanded="true"])::before { height: calc(100% + 9px); }
-.law-trait:is(:hover, :focus-visible, [aria-expanded="true"])::after { height: calc(100% + 15px); }
-.law-trait:is(:hover, :focus-visible, [aria-expanded="true"]) {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 24px -10px var(--fill);
-  /* Once the water is up, colour the background too so no light seam shows inside the border */
-  background-color: var(--fill);
-  transition: color .35s ease .2s, transform .3s var(--spring), box-shadow .35s, background-color 0s .9s;
-}
-.law-trait:not([data-label]):is(:hover, :focus-visible, [aria-expanded="true"]) { color: var(--white); }
-.law-trait:active { transform: translateY(0) scale(.96); }
-.law-trait .label { position: relative; }
-/* fx.js copies each name into data-label. The white copy rides inside the water and the
-   coloured name sits underneath, so the letters turn white exactly where the water reaches. */
-.law-trait[data-label] .label { z-index: -3; }
-.law-trait[data-label]::before {
-  content: attr(data-label);
-  content: attr(data-label) / "";
-  display: flex; align-items: flex-end; justify-content: center;
-  line-height: calc(1.5em + 2 * var(--py));
+  font: inherit; font-weight: 700; letter-spacing: .01em; line-height: 1.4;
   white-space: nowrap;
-  color: var(--white);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .35s var(--ease-out), border-color .35s var(--ease-out), color .35s var(--ease-out), box-shadow .35s var(--ease-out), transform .35s var(--ease-out);
 }
-@media (forced-colors: active) {
-  .law-trait::before, .law-trait::after { display: none; }
+.law-trait:is(:focus-visible, [aria-expanded="true"]) {
+  background-color: var(--blue); border-color: var(--blue); color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -12px var(--blue);
 }
-@keyframes water-wave {
-  to { -webkit-mask-position: 0 100%, 38px 0; mask-position: 0 100%, 38px 0; }
+/* Only devices with a mouse get the hover colour, so a tap on a phone doesn't leave it stuck on */
+@media (hover: hover) {
+  .law-trait:hover {
+    background-color: var(--blue); border-color: var(--blue); color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -12px var(--blue);
+  }
 }
-@keyframes bubbles {
-  to { background-position: 0 -29px, 9px -24px, 0 0; }
-}
-
-/* Splash droplets when a trait is clicked */
-.droplet {
-  position: fixed; z-index: 60;
-  width: var(--sz); height: var(--sz); margin: calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2);
-  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-  background: var(--c);
-  pointer-events: none;
-  animation: droplet .75s cubic-bezier(.2, .6, .4, 1) forwards;
-}
-@keyframes droplet {
-  0% { transform: translate(0, 0) scale(1); opacity: 1; }
-  55% { transform: translate(var(--dx), var(--dy)) scale(.95); opacity: 1; }
-  100% { transform: translate(calc(var(--dx) * 1.25), calc(var(--dy) + 46px)) scale(.4); opacity: 0; }
+.law-trait:active { transform: none; }
+/* Wide screens: all twelve traits on one line, scaled to fit the page width */
+@media (min-width: 980px) {
+  .law {
+    justify-content: space-between;
+    gap: .35em;
+    font-size: min(1rem, calc((min(var(--max), 92vw) - 70px) / 65.5));
+  }
+  .law-trait { padding-inline: .65em; }
 }
 
 /* Description pop-up */
@@ -780,7 +734,7 @@ h2::after { transition: width .8s var(--ease-out) .35s; }
   width: min(380px, 100%);
   padding: 1.3rem 1.4rem 1.25rem;
   background: var(--white);
-  border-top: 6px solid var(--fill, var(--green));
+  border-top: 6px solid var(--blue);
   border-radius: 16px;
   box-shadow: 0 26px 60px -14px rgba(20, 30, 25, .45), 0 0 0 1px rgba(0, 0, 0, .04);
   transform-origin: var(--arrow-x, 50%) -10px;
@@ -791,13 +745,13 @@ h2::after { transition: width .8s var(--ease-out) .35s; }
 .law-pop::before {
   content: ""; position: absolute; top: -12px; left: var(--arrow-x, 50%); z-index: -1;
   width: 16px; height: 16px; border-radius: 3px;
-  background: var(--fill, var(--green));
+  background: var(--blue);
   transform: translateX(-50%) rotate(45deg);
 }
 @keyframes pop-in { from { opacity: 0; transform: translateY(-12px) scale(.8); } }
 @keyframes pop-out { to { opacity: 0; transform: translateY(-8px) scale(.9); } }
 .law-pop-kicker { margin: 0; color: var(--muted); font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-.law-pop h3 { margin: .1rem 0 .55rem; color: var(--fill, var(--green)); font-size: 1.8rem; }
+.law-pop h3 { margin: .1rem 0 .55rem; color: var(--blue); font-size: 1.8rem; }
 .law-pop h3 span { display: inline-block; white-space: pre; }
 .law-pop.show h3 span { animation: letter-in .55s var(--spring) backwards; animation-delay: calc(.1s + var(--i) * .035s); }
 @keyframes letter-in { from { opacity: 0; transform: translateY(14px) scale(.6); } }

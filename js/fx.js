@@ -1,5 +1,5 @@
 // Visual effects for the Troop 40 site: scroll reveals, campfire sparks,
-// tilting cards, button ripples, and the Scout Law water buttons + pop-ups.
+// tilting cards, button ripples, and the Scout Law description pop-ups.
 // Anyone whose device asks for reduced motion gets a still version.
 (() => {
   "use strict";
@@ -160,7 +160,7 @@
   // ---------- ripple where buttons are pressed ----------
   function initRipple() {
     if (reduce) return;
-    const targets = ".btn, .law-trait, .cal-nav button, .year-filter button, .event-actions a";
+    const targets = ".btn, .cal-nav button, .year-filter button, .event-actions a";
     document.addEventListener("pointerdown", (e) => {
       const el = e.target.closest(targets);
       if (!el) return;
@@ -174,36 +174,10 @@
     });
   }
 
-  // ---------- Scout Law: splash + description pop-up ----------
-  function splash(e, btn) {
-    if (reduce) return;
-    const r = btn.getBoundingClientRect();
-    const x = e.detail ? e.clientX : r.left + r.width / 2; // keyboard clicks splash from the middle
-    const y = e.detail ? e.clientY : r.top + r.height / 2;
-    const color = getComputedStyle(btn.closest("li")).getPropertyValue("--fill").trim();
-    for (let i = 0; i < 12; i++) {
-      const drop = document.createElement("i");
-      drop.className = "droplet";
-      const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.2; // mostly upward
-      const dist = 28 + Math.random() * 52;
-      drop.style.cssText = `left:${x}px;top:${y}px;--c:${color};` +
-        `--dx:${(Math.cos(angle) * dist).toFixed(1)}px;--dy:${(Math.sin(angle) * dist).toFixed(1)}px;` +
-        `--sz:${(4 + Math.random() * 5).toFixed(1)}px`;
-      document.body.appendChild(drop);
-      drop.addEventListener("animationend", () => drop.remove());
-    }
-  }
-
+  // ---------- Scout Law: description pop-up ----------
   function initScoutLaw() {
     const wrap = $(".law-wrap");
     if (!wrap) return;
-    // The stylesheet draws a white copy of each name inside the water from data-label.
-    // aria-label keeps screen readers from reading the name twice.
-    $$(".law-trait", wrap).forEach((btn) => {
-      const name = $(".label", btn).textContent.trim();
-      btn.dataset.label = name;
-      btn.setAttribute("aria-label", name);
-    });
     const pop = document.createElement("div");
     pop.className = "law-pop";
     pop.id = "law-pop";
@@ -246,7 +220,6 @@
       });
       const desc = $(".trait-desc", li);
       body.innerHTML = desc ? desc.innerHTML : "";
-      pop.style.setProperty("--fill", getComputedStyle(li).getPropertyValue("--fill").trim());
       pop.hidden = false;
       pop.classList.remove("closing", "show");
       place(btn);
@@ -270,7 +243,7 @@
       const btn = e.target.closest(".law-trait");
       if (btn) {
         if (btn === current) close(false);
-        else { open(btn); splash(e, btn); }
+        else open(btn);
         return;
       }
       if (e.target.closest(".law-pop-close")) close(true);
