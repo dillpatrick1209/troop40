@@ -5,9 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Troop 40 | Rockville Centre, NY</title>
   <meta name="description" content="Troop 40 of Rockville Centre: camping, leadership, service and adventure for youth ages 11-17.">
+  <meta name="theme-color" content="#2f4f3a">
+  <meta property="og:title" content="Troop 40 | Rockville Centre, NY">
+  <meta property="og:description" content="Scouting America Troop 40 of Rockville Centre, NY: camping, leadership, service and adventure for youth ages 11-17.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <nav class="container nav-bar" aria-label="Main">
@@ -22,9 +28,10 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero">
       <div class="container">
+        <span class="eyebrow">Scouting America &middot; Rockville Centre, NY</span>
         <h1>Adventure Starts Here</h1>
         <p>Troop 40 helps youth ages 11&ndash;17 build leadership, outdoor skills and lifelong friendships through camping, service and fun.</p>
         <a href="join.html" class="btn">Join the Troop</a>
@@ -35,6 +42,7 @@
     <section>
       <div class="container">
         <h2>What We Do</h2>
+        <p class="section-intro">Scouting is about learning by doing. Here&rsquo;s what a year in Troop 40 looks like.</p>
         <div class="grid">
           <div class="card">
             <div class="icon">&#9978;</div>
@@ -63,9 +71,29 @@
     <section class="alt">
       <div class="container">
         <h2>Troop Meetings</h2>
-        <p><strong>When:</strong> Every Tuesday, 7:00&ndash;8:30 PM (during the school year)</p>
-        <p><strong>Where:</strong> Your Meeting Place, 123 Main Street, Rockville Centre, NY</p>
-        <p>Visitors are always welcome. Just come by a meeting or <a href="join.html">contact us</a> first.</p>
+        <div class="info-grid">
+          <div class="info"><strong>When</strong>Every Tuesday, 7:00&ndash;8:30 PM<br>(during the school year)</div>
+          <div class="info"><strong>Where</strong>Your Meeting Place<br>123 Main Street, Rockville Centre, NY</div>
+          <div class="info"><strong>Visitors</strong>Always welcome. Stop by a meeting or <a href="join.html">contact us</a> first.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2>Coming Up</h2>
+        <p class="section-intro">A few of the next things on the troop calendar.</p>
+        <!-- Filled in automatically from events.html by js/main.js -->
+        <div id="upcoming-preview"></div>
+        <p class="center"><a href="events.html" class="btn">See All Events</a></p>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <h2>Ready to Try It Out?</h2>
+        <p>Come to a Tuesday meeting. No uniform, no commitment, just bring a friend.</p>
+        <a href="join.html" class="btn">Learn How to Join</a>
       </div>
     </section>
   </main>

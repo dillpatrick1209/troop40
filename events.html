@@ -4,9 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Events | Troop 40</title>
+  <meta name="theme-color" content="#2f4f3a">
+  <meta property="og:title" content="Troop 40 | Rockville Centre, NY">
+  <meta property="og:description" content="Scouting America Troop 40 of Rockville Centre, NY: camping, leadership, service and adventure for youth ages 11-17.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <nav class="container nav-bar" aria-label="Main">
@@ -21,7 +27,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main">
     <section class="page-hero">
       <div class="container">
         <h1>Upcoming Events</h1>
@@ -31,25 +37,28 @@
 
     <section>
       <div class="container">
-        <!-- Copy one <div class="event"> block per event. -->
-        <div class="event">
+        <!-- Copy one <div class="event"> block per event.
+             Set data-date="YYYY-MM-DD" so past events hide automatically
+             and the next few show up on the home page. -->
+        <p id="no-events" hidden>No upcoming events posted yet. Check back soon!</p>
+        <div class="event" data-date="2027-01-16">
           <div class="event-date"><span class="month">Jan</span><span class="day">16</span></div>
           <div>
-            <h3>Winter Campout</h3>
+            <h3>Winter Campout <span class="tag">Campout</span></h3>
             <p>Your State Park &middot; Sign-up deadline Jan 6 &middot; Cold-weather gear list handed out at meetings.</p>
           </div>
         </div>
-        <div class="event">
+        <div class="event" data-date="2027-02-07">
           <div class="event-date"><span class="month">Feb</span><span class="day">7</span></div>
           <div>
-            <h3>Food Drive Service Project</h3>
+            <h3>Food Drive <span class="tag">Service</span></h3>
             <p>Community Food Pantry &middot; 9 AM&ndash;12 PM &middot; Class B uniform.</p>
           </div>
         </div>
-        <div class="event">
+        <div class="event" data-date="2027-03-13">
           <div class="event-date"><span class="month">Mar</span><span class="day">13</span></div>
           <div>
-            <h3>Court of Honor</h3>
+            <h3>Court of Honor <span class="tag">Families</span></h3>
             <p>Meeting hall &middot; 7 PM &middot; Families welcome. Potluck dessert.</p>
           </div>
         </div>
