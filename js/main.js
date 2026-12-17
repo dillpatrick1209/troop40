@@ -215,6 +215,9 @@
         const s = Number(step.dataset.step);
         view = s ? new Date(view.getFullYear(), view.getMonth() + s, 1) : new Date(now.getFullYear(), now.getMonth(), 1);
         draw();
+        grid.classList.remove("slide-next", "slide-prev"); // slide the new month in
+        void grid.offsetWidth;
+        grid.classList.add(s < 0 ? "slide-prev" : "slide-next");
         return;
       }
       const day = e.target.closest("button.cal-num");
@@ -320,6 +323,9 @@
     function show(i) {
       index = (i + photos.length) % photos.length;
       img.src = encodeURI(photos[index].src);
+      img.classList.remove("swap"); // replay the zoom-in for each photo
+      void img.offsetWidth;
+      img.classList.add("swap");
       img.alt = `Photo ${index + 1} of ${photos.length} from ${title}`;
       caption.textContent = `${title} · ${index + 1} of ${photos.length}`;
       prevBtn.hidden = nextBtn.hidden = photos.length < 2;

@@ -65,6 +65,8 @@ Search and replace this across the pages (VS Code: Cmd + Shift + H):
 
 Also fill in the founding year (`19XX`) and Eagle Scout count (`XX`) on the About page. Replace the three sample events (Winter Campout, Food Drive, Court of Honor) in Pages CMS.
 
+**Scout Law descriptions.** Each trait on the About page shows a short description when clicked. In `about.html`, search for `PLACEHOLDER` and replace each of the 12 lines with your own words. Keep the text inside its `<p class="trait-desc" hidden>` tag.
+
 ## Custom domain (later)
 
 1. Buy the domain from any registrar.

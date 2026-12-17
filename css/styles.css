@@ -135,7 +135,7 @@ a { color: var(--green); }
   font-weight: 700;
   margin: 0.25rem;
 }
-.btn { transition: transform .15s, filter .15s; }
+.btn { transition: transform .2s, filter .2s, color .35s ease .1s; }
 .btn:hover { filter: brightness(1.1); transform: translateY(-2px); }
 .btn.secondary { background: transparent; border: 2px solid var(--white); }
 
@@ -230,7 +230,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .info strong { display: block; color: var(--green-dark); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.08em; }
 
 /* ----- Events extras ----- */
-.event { transition: box-shadow .2s; }
+.event { transition: box-shadow .25s, transform .25s; }
 .event:hover { box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
 .event.past { opacity: 0.5; }
 .event.past .event-date { background: var(--muted); }
@@ -239,7 +239,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 
 /* ----- Scout Law ----- */
 .law { display: flex; flex-wrap: wrap; gap: 0.6rem; list-style: none; padding: 0; margin: 1.5rem 0 0; }
-.law li { background: var(--white); border: 2px solid var(--green); color: var(--green-dark); border-radius: 999px; padding: 0.35rem 1rem; font-weight: 700; }
+.law li { display: flex; }
 blockquote { margin: 1.5rem 0; padding: 1.2rem 1.5rem; background: var(--white); border-left: 5px solid var(--tan); border-radius: var(--radius); font-style: italic; }
 
 /* ----- FAQ ----- */
@@ -331,7 +331,7 @@ details p { margin: 0; padding: 0 1.3rem 1.2rem; color: var(--muted); }
   padding: 0.2rem 0.8rem;
   color: var(--green-dark) !important;
 }
-.event-actions a:hover { background: var(--green); color: var(--white) !important; }
+.event-actions a:hover { color: var(--white) !important; }
 
 /* ----- Calendar subscribe box ----- */
 .subscribe {
@@ -370,7 +370,7 @@ details p { margin: 0; padding: 0 1.3rem 1.2rem; color: var(--muted); }
   font-weight: 700;
   cursor: pointer;
 }
-.cal-nav button:hover { background: var(--green); color: var(--white); }
+.cal-nav button:hover { color: var(--white); }
 .cal-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -510,3 +510,431 @@ button.cal-num:hover { background: var(--khaki); }
 .table-heading { color: var(--navy); margin: 1.8rem 0 0.6rem; }
 table { table-layout: fixed; }
 .container > p + h2 { margin-top: 2.4rem; }
+
+/* =====================================================================
+   ANIMATIONS & EFFECTS
+   Most of these are switched on by js/fx.js. Anyone whose device asks for
+   reduced motion gets the plain, still version of the site.
+   ===================================================================== */
+:root {
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10' preserveAspectRatio='none'%3E%3Cpath d='M0 10V5Q10 0 20 5T40 5V10Z'/%3E%3C/svg%3E");
+  --spring: cubic-bezier(.3, 1.6, .5, 1);
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+}
+html { scrollbar-color: var(--green) #ece6d6; }
+::selection { background: var(--tan); color: var(--green-dark); }
+
+/* Smooth fade between pages (Chrome, Edge, Safari 18+) */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+
+@keyframes rise-in { from { opacity: 0; transform: translateY(26px); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes word-in { from { opacity: 0; transform: translateY(.55em) rotate(5deg) scale(.9); filter: blur(8px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ----- Scroll progress bar + header ----- */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; z-index: 100;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--tan), #f3dc8f, var(--red));
+  transform: scaleX(var(--progress, 0)); transform-origin: 0 50%;
+  pointer-events: none;
+}
+.site-header { transition: background-color .35s, box-shadow .35s; }
+.nav-bar { transition: padding .35s var(--ease-out); }
+.site-header.scrolled {
+  background: rgba(39, 66, 48, .86);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .28);
+}
+.site-header.scrolled .nav-bar { padding: .45rem 0; }
+.brand { transition: text-shadow .3s; }
+.brand:hover { text-shadow: 0 0 18px rgba(243, 220, 143, .8); }
+.nav-links a { position: relative; transition: color .2s; }
+.nav-links a::after {
+  content: ""; position: absolute; left: 50%; right: 50%; bottom: -6px;
+  height: 2px; border-radius: 2px; background: var(--tan);
+  transition: left .3s var(--ease-out), right .3s var(--ease-out);
+}
+.nav-links a:hover::after, .nav-links a[aria-current="page"]::after { left: 0; right: 0; }
+.nav-links.open { animation: rise-in .3s var(--ease-out); }
+
+/* ----- Headlines fly in word by word ----- */
+h1 .word { display: inline-block; animation: word-in .9s cubic-bezier(.2, .9, .25, 1.15) backwards; animation-delay: calc(.15s + var(--i, 0) * .13s); }
+.hero .eyebrow { animation: rise-in .8s var(--ease-out) .05s backwards; }
+.hero p { animation: rise-in .9s var(--ease-out) .65s backwards; }
+.hero .btn { animation: rise-in .8s var(--spring) .85s backwards; }
+.hero .btn + .btn { animation-delay: 1s; }
+.page-hero p { animation: rise-in .8s var(--ease-out) .45s backwards; }
+
+/* ----- Campfire sparks rising through the banners ----- */
+.sparks { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.spark {
+  position: absolute; bottom: -12px; left: var(--x);
+  width: var(--s); height: var(--s); border-radius: 50%;
+  background: radial-gradient(circle, #fff8dc 0%, #ffd27a 45%, rgba(255, 170, 70, 0) 72%);
+  box-shadow: 0 0 10px 2px rgba(255, 190, 100, .55);
+  opacity: 0;
+  animation: spark-rise var(--t) linear var(--delay) infinite;
+}
+@keyframes spark-rise {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0; }
+  8% { opacity: 1; }
+  45% { transform: translate3d(var(--drift), calc(var(--rise, 500px) * -.45), 0) scale(.9); opacity: .9; }
+  65% { opacity: .3; }
+  75% { opacity: .9; }
+  100% { transform: translate3d(calc(var(--drift) * -.6), calc(var(--rise, 500px) * -1), 0) scale(.3); opacity: 0; }
+}
+
+/* Flashlight glow that follows the mouse over the home banner */
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 40%), rgba(255, 214, 140, .16), transparent 60%);
+  opacity: 0; transition: opacity .5s;
+}
+.hero.lit::before { opacity: 1; }
+
+/* Bouncing "scroll down" arrow */
+.scroll-cue {
+  position: absolute; left: 50%; bottom: 82px; z-index: 3;
+  width: 34px; height: 34px; margin-left: -17px;
+  display: grid; place-items: center;
+  border-radius: 50%; border: 2px solid rgba(255, 255, 255, .55);
+  animation: rise-in .8s var(--ease-out) 1.3s backwards;
+  transition: border-color .2s, background-color .2s;
+}
+.scroll-cue:hover { border-color: var(--white); background: rgba(255, 255, 255, .12); }
+.scroll-cue span {
+  width: 9px; height: 9px; margin-top: -4px;
+  border-right: 2px solid var(--white); border-bottom: 2px solid var(--white);
+  transform: rotate(45deg);
+  animation: cue-bounce 1.6s ease-in-out infinite;
+}
+@keyframes cue-bounce { 50% { transform: translateY(5px) rotate(45deg); } }
+
+/* Topographic lines drifting behind the page banners */
+.page-hero { position: relative; overflow: hidden; }
+.page-hero::before {
+  content: ""; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cg fill='none' stroke='%23c8b98f' stroke-width='1.4'%3E%3Cpath d='M0 20Q50 0 100 20T200 20M0 60Q50 85 100 60T200 60M0 100Q50 80 100 100T200 100M0 140Q50 165 100 140T200 140M0 180Q50 160 100 180T200 180'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 200px 200px;
+  opacity: .13;
+  animation: topo-drift 45s linear infinite;
+}
+@keyframes topo-drift { to { background-position: 200px 200px; } }
+.page-hero .container { position: relative; z-index: 2; }
+
+/* ----- Scroll reveal: content rises into place as it scrolls into view ----- */
+.fx :where(main section:not(.hero):not(.page-hero) :is(h2, .container > p, .section-intro, .table-heading, table, blockquote, details, .card, .info, .event, .past-event, .photo-grid button, .law li, .subscribe, .calendar, .heritage-emblem, .heritage-text > p, .year-filter, .cta .container > *), .site-footer .footer-grid > div):not(.in) {
+  opacity: 0; transform: translateY(34px);
+}
+.fx :where(main section .heritage-emblem, main section .photo-grid button, main section .law li):not(.in) { transform: scale(.6); }
+.fx :where(main section .event):not(.in) { transform: translateX(-44px); }
+.fx :where(main section:not(.hero):not(.page-hero) :is(h2, .container > p, .section-intro, .table-heading, table, blockquote, details, .card, .info, .event, .past-event, .photo-grid button, .law li, .subscribe, .calendar, .heritage-emblem, .heritage-text > p, .year-filter, .cta .container > *), .site-footer .footer-grid > div).in:not(.done) {
+  transition: opacity .8s var(--ease-out) var(--d, 0s), transform .9s cubic-bezier(.2, .8, .25, 1.12) var(--d, 0s);
+}
+/* If the effects script never loads, show everything anyway */
+.fx:not(.fx-ready) :where(main section:not(.hero):not(.page-hero) :is(h2, .container > p, .section-intro, .table-heading, table, blockquote, details, .card, .info, .event, .past-event, .photo-grid button, .law li, .subscribe, .calendar, .heritage-emblem, .heritage-text > p, .year-filter, .cta .container > *), .site-footer .footer-grid > div):not(.in) {
+  animation: fx-failsafe 0s 3s forwards;
+}
+@keyframes fx-failsafe { to { opacity: 1; transform: none; } }
+/* Section heading underlines draw themselves in */
+h2::after { transition: width .8s var(--ease-out) .35s; }
+.fx :where(main section:not(.hero):not(.page-hero) h2):not(.in)::after { width: 0; }
+
+/* ----- Buttons: shine sweep, ripples, and water fill on outline buttons ----- */
+.btn { position: relative; overflow: hidden; isolation: isolate; }
+.btn::before {
+  content: ""; position: absolute; top: 0; left: -80%; z-index: -1;
+  width: 50%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent);
+  transform: skewX(-20deg);
+}
+.btn:hover::before { animation: shine .75s ease; }
+@keyframes shine { to { left: 130%; } }
+
+.ripple {
+  position: absolute; left: var(--x); top: var(--y); z-index: 0;
+  width: var(--r); height: var(--r); border-radius: 50%;
+  background: rgba(255, 255, 255, .45);
+  transform: translate(-50%, -50%) scale(0);
+  pointer-events: none;
+  animation: ripple .65s ease-out forwards;
+}
+@keyframes ripple { to { transform: translate(-50%, -50%) scale(1); opacity: 0; } }
+
+:where(.btn.secondary, .btn-outline, .cal-nav button, .year-filter button, .event-actions a) { position: relative; overflow: hidden; isolation: isolate; }
+:where(.btn.secondary, .btn-outline, .cal-nav button, .year-filter button, .event-actions a)::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: -1;
+  height: 0;
+  background: var(--liquid, var(--green));
+  -webkit-mask: linear-gradient(#000 0 0) bottom / 100% calc(100% - 7px) no-repeat, var(--wave) 0 0 / 28px 7px repeat-x;
+  mask: linear-gradient(#000 0 0) bottom / 100% calc(100% - 7px) no-repeat, var(--wave) 0 0 / 28px 7px repeat-x;
+  transition: height .6s cubic-bezier(.3, .9, .35, 1);
+  animation: wave-x 1.1s linear infinite;
+}
+:where(.btn.secondary, .btn-outline, .cal-nav button, .year-filter button, .event-actions a):is(:hover, :focus-visible)::after { height: calc(100% + 7px); }
+@keyframes wave-x {
+  to { -webkit-mask-position: 0 100%, 28px 0; mask-position: 0 100%, 28px 0; }
+}
+.btn.secondary { --liquid: var(--white); }
+.btn.secondary:hover { color: var(--green-dark); }
+.btn-outline:hover, .year-filter button:hover { color: var(--white); }
+.year-filter button[aria-pressed="true"] { --liquid: var(--green-dark); }
+.cta .btn { animation: pulse-ring 2.4s ease-out infinite; }
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .55); }
+  70%, 100% { box-shadow: 0 0 0 16px rgba(255, 255, 255, 0); }
+}
+
+/* ----- Scout Law: water rises inside each trait ----- */
+.law { gap: .7rem; }
+.law-hint { color: var(--muted); font-weight: 400; font-size: .95rem; margin-left: .3rem; }
+.law-wrap { position: relative; }
+.law-trait {
+  --py: .5rem;
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: var(--py) 1.15rem;
+  border: 2px solid var(--fill); border-radius: 999px;
+  background: var(--white); color: var(--fill);
+  font: inherit; font-weight: 800; letter-spacing: .01em; line-height: 1.5;
+  cursor: pointer;
+  transition: color .35s ease .2s, transform .3s var(--spring), box-shadow .35s;
+}
+.law li { --fill: var(--green); }
+.law-trait::before, .law-trait::after {
+  content: ""; position: absolute; left: -2px; right: -2px; bottom: 0; z-index: -1;
+  height: 0;
+  -webkit-mask: linear-gradient(#000 0 0) bottom / 100% calc(100% - 9px) no-repeat, var(--wave) 0 0 / 38px 9px repeat-x;
+  mask: linear-gradient(#000 0 0) bottom / 100% calc(100% - 9px) no-repeat, var(--wave) 0 0 / 38px 9px repeat-x;
+}
+/* Main water, with bubbles drifting up through it */
+.law-trait::before {
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, .5) 0 1.6px, transparent 2.2px) 0 0 / 23px 29px,
+    radial-gradient(circle, rgba(255, 255, 255, .35) 0 1.2px, transparent 1.8px) 9px 13px / 31px 37px,
+    var(--fill);
+  transition: height 1s cubic-bezier(.25, .9, .3, 1.08);
+  animation: water-wave 1.3s linear infinite, bubbles 2.2s linear infinite;
+}
+/* A lighter wave just ahead of the water line, for depth (kept under the main water) */
+.law-trait::after {
+  z-index: -2;
+  background: var(--fill);
+  opacity: .4;
+  transition: height .8s cubic-bezier(.25, .9, .3, 1.08);
+  animation: water-wave 2s linear infinite reverse;
+}
+.law-trait:is(:hover, :focus-visible, [aria-expanded="true"])::before { height: calc(100% + 9px); }
+.law-trait:is(:hover, :focus-visible, [aria-expanded="true"])::after { height: calc(100% + 15px); }
+.law-trait:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -10px var(--fill);
+  /* Once the water is up, colour the background too so no light seam shows inside the border */
+  background-color: var(--fill);
+  transition: color .35s ease .2s, transform .3s var(--spring), box-shadow .35s, background-color 0s .9s;
+}
+.law-trait:not([data-label]):is(:hover, :focus-visible, [aria-expanded="true"]) { color: var(--white); }
+.law-trait:active { transform: translateY(0) scale(.96); }
+.law-trait .label { position: relative; }
+/* fx.js copies each name into data-label. The white copy rides inside the water and the
+   coloured name sits underneath, so the letters turn white exactly where the water reaches. */
+.law-trait[data-label] .label { z-index: -3; }
+.law-trait[data-label]::before {
+  content: attr(data-label);
+  content: attr(data-label) / "";
+  display: flex; align-items: flex-end; justify-content: center;
+  line-height: calc(1.5em + 2 * var(--py));
+  white-space: nowrap;
+  color: var(--white);
+}
+@media (forced-colors: active) {
+  .law-trait::before, .law-trait::after { display: none; }
+}
+@keyframes water-wave {
+  to { -webkit-mask-position: 0 100%, 38px 0; mask-position: 0 100%, 38px 0; }
+}
+@keyframes bubbles {
+  to { background-position: 0 -29px, 9px -24px, 0 0; }
+}
+
+/* Splash droplets when a trait is clicked */
+.droplet {
+  position: fixed; z-index: 60;
+  width: var(--sz); height: var(--sz); margin: calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: var(--c);
+  pointer-events: none;
+  animation: droplet .75s cubic-bezier(.2, .6, .4, 1) forwards;
+}
+@keyframes droplet {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  55% { transform: translate(var(--dx), var(--dy)) scale(.95); opacity: 1; }
+  100% { transform: translate(calc(var(--dx) * 1.25), calc(var(--dy) + 46px)) scale(.4); opacity: 0; }
+}
+
+/* Description pop-up */
+.law-pop {
+  position: absolute; z-index: 20;
+  width: min(380px, 100%);
+  padding: 1.3rem 1.4rem 1.25rem;
+  background: var(--white);
+  border-top: 6px solid var(--fill, var(--green));
+  border-radius: 16px;
+  box-shadow: 0 26px 60px -14px rgba(20, 30, 25, .45), 0 0 0 1px rgba(0, 0, 0, .04);
+  transform-origin: var(--arrow-x, 50%) -10px;
+}
+.law-pop:focus { outline: none; }
+.law-pop.show { animation: pop-in .5s cubic-bezier(.2, 1.4, .4, 1) both; }
+.law-pop.closing { animation: pop-out .2s ease-in both; }
+.law-pop::before {
+  content: ""; position: absolute; top: -12px; left: var(--arrow-x, 50%); z-index: -1;
+  width: 16px; height: 16px; border-radius: 3px;
+  background: var(--fill, var(--green));
+  transform: translateX(-50%) rotate(45deg);
+}
+@keyframes pop-in { from { opacity: 0; transform: translateY(-12px) scale(.8); } }
+@keyframes pop-out { to { opacity: 0; transform: translateY(-8px) scale(.9); } }
+.law-pop-kicker { margin: 0; color: var(--muted); font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.law-pop h3 { margin: .1rem 0 .55rem; color: var(--fill, var(--green)); font-size: 1.8rem; }
+.law-pop h3 span { display: inline-block; white-space: pre; }
+.law-pop.show h3 span { animation: letter-in .55s var(--spring) backwards; animation-delay: calc(.1s + var(--i) * .035s); }
+@keyframes letter-in { from { opacity: 0; transform: translateY(14px) scale(.6); } }
+.law-pop-body p { margin: 0; animation: fade-in .5s ease .25s backwards; }
+.law-pop-close {
+  position: absolute; top: .55rem; right: .6rem;
+  width: 2rem; height: 2rem; border: 0; border-radius: 50%;
+  background: #f1ede2; color: var(--text);
+  font-size: 1.3rem; line-height: 1; cursor: pointer;
+  transition: transform .3s var(--spring), background-color .2s;
+}
+.law-pop-close:hover { transform: rotate(90deg); background: #e6e0cf; }
+
+/* ----- Cards tilt toward the mouse, with a glare ----- */
+.card { position: relative; overflow: hidden; }
+.card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .7), transparent 48%);
+  mix-blend-mode: soft-light;
+  opacity: 0; transition: opacity .3s;
+}
+.card.tilting::after { opacity: 1; }
+.card.tilting { transition: transform .12s linear, box-shadow .2s; box-shadow: 0 24px 40px -18px rgba(0, 0, 0, .35); }
+.card .icon { display: inline-block; transition: transform .45s var(--spring); }
+.card:hover .icon { transform: scale(1.3) rotate(-12deg); }
+.card:hover .step-num { animation: spin-pop .7s var(--spring); }
+@keyframes spin-pop { from { transform: rotate(-200deg) scale(.4); } }
+
+.info { transition: transform .25s, box-shadow .25s, border-left-width .25s; }
+.info:hover { border-left-width: 10px; box-shadow: 0 14px 28px -16px rgba(0, 0, 0, .4); transform: translateY(-3px); }
+
+/* ----- First Eagle Scout band: twinkling stars and a floating badge ----- */
+.heritage { position: relative; overflow: hidden; }
+.heritage::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 22%, rgba(255, 255, 255, .8), transparent),
+    radial-gradient(1.2px 1.2px at 32% 78%, rgba(255, 255, 255, .6), transparent),
+    radial-gradient(1.8px 1.8px at 58% 14%, rgba(243, 220, 143, .9), transparent),
+    radial-gradient(1.2px 1.2px at 77% 62%, rgba(255, 255, 255, .7), transparent),
+    radial-gradient(1.5px 1.5px at 91% 30%, rgba(255, 255, 255, .6), transparent),
+    radial-gradient(1px 1px at 46% 48%, rgba(255, 255, 255, .5), transparent);
+  background-size: 360px 220px;
+  animation: twinkle 3.5s ease-in-out infinite alternate;
+}
+@keyframes twinkle { from { opacity: .35; } to { opacity: 1; } }
+.heritage .container { position: relative; z-index: 1; }
+.heritage-emblem { padding: 18px; }
+.heritage-badge { position: relative; animation: badge-float 5s ease-in-out infinite; }
+.heritage-badge::before {
+  content: ""; position: absolute; inset: -18px;
+  border: 2px dashed rgba(200, 185, 143, .6); border-radius: 50%;
+  animation: spin 24s linear infinite;
+}
+@keyframes badge-float { 50% { transform: translateY(-9px) rotate(-3deg); } }
+
+/* ----- Events, calendar and galleries ----- */
+.event:hover { transform: translateX(6px); }
+.event:hover .event-date { animation: badge-flip .8s var(--spring); }
+@keyframes badge-flip { from { transform: perspective(300px) rotateY(-360deg); } }
+
+.cal-grid.slide-next { animation: cal-next .45s var(--ease-out); }
+.cal-grid.slide-prev { animation: cal-prev .45s var(--ease-out); }
+@keyframes cal-next { from { opacity: 0; transform: translateX(50px); } }
+@keyframes cal-prev { from { opacity: 0; transform: translateX(-50px); } }
+.cal-cell { transition: background-color .2s; }
+.cal-cell:not(.other-month):hover { background: #fffdf4; }
+.cal-chip { animation: chip-pop .45s var(--spring) .15s backwards; transition: transform .15s, filter .15s; }
+.cal-chip:hover { transform: scale(1.05); }
+@keyframes chip-pop { from { opacity: 0; transform: scale(.5); } }
+.cal-cell.today .cal-num { animation: today-pulse 2.2s ease-out infinite; }
+@keyframes today-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(166, 58, 43, .55); }
+  70%, 100% { box-shadow: 0 0 0 10px rgba(166, 58, 43, 0); }
+}
+.cal-day-panel:not([hidden]) { animation: rise-in .35s var(--ease-out); }
+
+.photo-grid button::after {
+  content: ""; position: absolute; inset: 0;
+  background: rgba(15, 30, 20, .3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M16.5 16.5L21 21M11 8v6M8 11h6'/%3E%3C/svg%3E") center / 30px no-repeat;
+  opacity: 0; transform: scale(1.2);
+  transition: opacity .25s, transform .3s var(--spring);
+}
+.photo-grid button:hover::after { opacity: 1; transform: none; }
+.lightbox:not([hidden]) { animation: fade-in .3s ease; }
+.lightbox img.swap { animation: img-in .45s var(--ease-out); }
+@keyframes img-in { from { opacity: 0; transform: scale(.92); } }
+
+/* ----- FAQ ----- */
+details { transition: box-shadow .25s, transform .25s; }
+details:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0, 0, 0, .09); }
+details[open] p { animation: rise-in .4s var(--ease-out) backwards; }
+summary::after { transition: transform .35s var(--spring); }
+details[open] summary::after { content: "+"; transform: rotate(135deg); }
+
+/* ----- Call-to-action band: shifting colors and drifting glows ----- */
+.cta {
+  position: relative; overflow: hidden;
+  background: linear-gradient(120deg, #8f2f22, #b8432f, #a63a2b, #c75a3c, #8f2f22) 0 50% / 300% 300%;
+  animation: gradient-shift 14s ease infinite;
+}
+.cta::before, .cta::after {
+  content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, .15), transparent 65%);
+  pointer-events: none;
+  animation: blob 16s ease-in-out infinite;
+}
+.cta::before { top: -140px; left: -90px; }
+.cta::after { right: -70px; bottom: -160px; animation-delay: -8s; }
+.cta .container { position: relative; z-index: 1; }
+@keyframes gradient-shift { 50% { background-position: 100% 50%; } }
+@keyframes blob { 50% { transform: translate(70px, 40px) scale(1.25); } }
+
+/* ----- Little extras ----- */
+.loading {
+  background: linear-gradient(90deg, var(--muted) 20%, #d8d0b9 50%, var(--muted) 80%) 0 0 / 200% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  animation: shimmer 1.4s linear infinite;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+.site-footer a { transition: color .2s; }
+.site-footer a:hover { color: var(--white); }
+.to-top {
+  position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 40;
+  width: 3rem; height: 3rem; border: 0; border-radius: 50%;
+  background: var(--green); color: var(--white);
+  font-size: 1.3rem; cursor: pointer;
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .45);
+  opacity: 0; transform: translateY(24px) scale(.7); pointer-events: none;
+  transition: opacity .3s, transform .4s var(--spring), background-color .2s;
+}
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top.show:hover { transform: translateY(-4px); background: var(--green-dark); }
+
+/* Respect "reduce motion": no decorative movement */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
+  .sparks, .scroll-cue { display: none; }
+}

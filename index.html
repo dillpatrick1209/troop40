@@ -10,6 +10,7 @@
   <meta property="og:description" content="Scouting America Troop 40 of Rockville Centre, NY: camping, leadership, service and adventure for youth ages 11-17.">
   <meta property="og:type" content="website">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window)document.documentElement.classList.add("fx")</script>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -34,17 +35,18 @@
       <div class="hero-slides" aria-hidden="true"></div>
       <div class="container">
         <span class="eyebrow">Rockville Centre, NY &middot; Home of the First Eagle Scout</span>
-        <h1>Adventure Starts Here</h1>
+        <h1><span class="word" style="--i:0">Adventure</span> <span class="word" style="--i:1">Starts</span> <span class="word" style="--i:2">Here</span></h1>
         <p>Troop 40 helps youth ages 11&ndash;17 build leadership, outdoor skills and lifelong friendships through camping, service and fun.</p>
         <a href="join.html" class="btn">Join the Troop</a>
         <a href="events.html" class="btn secondary">See Upcoming Events</a>
       </div>
+      <a class="scroll-cue" href="#what-we-do" aria-label="Scroll down"><span></span></a>
       <button type="button" class="hero-pause" aria-label="Pause slideshow" aria-pressed="false" hidden>
         <span class="icon-pause" aria-hidden="true">&#10074;&#10074;</span><span class="icon-play" aria-hidden="true">&#9654;</span>
       </button>
     </section>
 
-    <section>
+    <section id="what-we-do">
       <div class="container">
         <h2>What We Do</h2>
         <p class="section-intro">Scouting is about learning by doing. Here&rsquo;s what a year in Troop 40 looks like.</p>
@@ -75,8 +77,10 @@
 
     <section class="heritage">
       <div class="container">
-        <div class="heritage-badge" aria-hidden="true"><span>1912</span>First Eagle</div>
-        <div>
+        <div class="heritage-emblem">
+          <div class="heritage-badge" aria-hidden="true"><span data-count="1912" data-from="1850">1912</span>First Eagle</div>
+        </div>
+        <div class="heritage-text">
           <h2>Home of the First Eagle Scout</h2>
           <p>Rockville Centre is known as the home of America&rsquo;s first Eagle Scout. In 1912, Arthur Rose Eldred of Troop 1, Rockville Centre, became the first Scout to earn the rank of Eagle, Scouting&rsquo;s highest honor. More than a century later, Troop 40 scouts are proud to carry that legacy forward on their own trail to Eagle.</p>
         </div>
@@ -133,5 +137,6 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/fx.js"></script>
 </body>
 </html>

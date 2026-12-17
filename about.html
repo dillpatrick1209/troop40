@@ -9,6 +9,7 @@
   <meta property="og:description" content="Scouting America Troop 40 of Rockville Centre, NY: camping, leadership, service and adventure for youth ages 11-17.">
   <meta property="og:type" content="website">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window)document.documentElement.classList.add("fx")</script>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -31,7 +32,7 @@
   <main id="main">
     <section class="page-hero">
       <div class="container">
-        <h1>About Our Troop</h1>
+        <h1><span class="word" style="--i:0">About</span> <span class="word" style="--i:1">Our</span> <span class="word" style="--i:2">Troop</span></h1>
         <p>Serving Rockville Centre since 19XX</p>
       </div>
     </section>
@@ -52,11 +53,60 @@
         <h2>What We Stand For</h2>
         <p>Every meeting opens with the Scout Oath and Scout Law. They&rsquo;re the values our scouts try to live by, in the woods and at home.</p>
         <blockquote>On my honor I will do my best to do my duty to God and my country and to obey the Scout Law; to help other people at all times; to keep myself physically strong, mentally awake, and morally straight.</blockquote>
-        <p><strong>A Scout is&hellip;</strong></p>
-        <ul class="law">
-          <li>Trustworthy</li><li>Loyal</li><li>Helpful</li><li>Friendly</li><li>Courteous</li><li>Kind</li>
-          <li>Obedient</li><li>Cheerful</li><li>Thrifty</li><li>Brave</li><li>Clean</li><li>Reverent</li>
-        </ul>
+        <p><strong>A Scout is&hellip;</strong> <span class="law-hint">Tap a trait to see what it means to us.</span></p>
+        <!-- Scout Law descriptions: replace each PLACEHOLDER line below with your own words. -->
+        <div class="law-wrap">
+          <ul class="law">
+            <li style="--fill: #2f4f3a">
+              <button type="button" class="law-trait" aria-expanded="false" aria-controls="law-pop"><span class="label">Trustworthy</span></button>
+              <p class="trait-desc" hidden>PLACEHOLDER: Write a short description of what it means to be trustworthy.</p>
+            </li>
+            <li style="--fill: #1d2f4a">
+              <button type="button" class="law-trait" aria-expanded="false" aria-controls="law-pop"><span class="label">Loyal</span></button>
+              <p class="trait-desc" hidden>PLACEHOLDER: Write a short description of what it means to be loyal.</p>
+            </li>
+            <li style="--fill: #a63a2b">
+              <button type="button" class="law-trait" aria-expanded="false" aria-controls="law-pop"><span class="label">Helpful</span></button>
+              <p class="trait-desc" hidden>PLACEHOLDER: Write a short description of what it means to be helpful.</p>
+            </li>
+            <li style="--fill: #8a5d0f">
+              <button type="button" class="law-trait" aria-expanded="false" aria-controls="law-pop"><span class="label">Friendly</span></button>
+              <p class="trait-desc" hidden>PLACEHOLDER: Write a short description of what it means to be friendly.</p>
+            </li>
+            <li style="--fill: #2b6f74">
+              <button type="button" class="law-trait" aria-expanded="false" aria-controls="law-pop"><span class="label">Courteous</span></button>
+              <p class="trait-desc" hidden>PLACEHOLDER: Write a short description of what it means to be courteous.</p>
+            </li>
+            <li style="--fill: #a8445f">
+              <button type="button" class="law-trait" aria-expanded="false" aria-controls="law-pop"><span class="label">Kind</span></button>
+              <p class="trait-desc" hidden>PLACEHOLDER: Write a short description of what it means to be kind.</p>
+            </li>
+            <li style="--fill: #44568a">
+              <button type="button" class="law-trait" aria-expanded="false" aria-controls="law-pop"><span class="label">Obedient</span></button>
+              <p class="trait-desc" hidden>PLACEHOLDER: Write a short description of what it means to be obedient.</p>
+            </li>
+            <li style="--fill: #a8550f">
+              <button type="button" class="law-trait" aria-expanded="false" aria-controls="law-pop"><span class="label">Cheerful</span></button>
+              <p class="trait-desc" hidden>PLACEHOLDER: Write a short description of what it means to be cheerful.</p>
+            </li>
+            <li style="--fill: #506a24">
+              <button type="button" class="law-trait" aria-expanded="false" aria-controls="law-pop"><span class="label">Thrifty</span></button>
+              <p class="trait-desc" hidden>PLACEHOLDER: Write a short description of what it means to be thrifty.</p>
+            </li>
+            <li style="--fill: #8a2424">
+              <button type="button" class="law-trait" aria-expanded="false" aria-controls="law-pop"><span class="label">Brave</span></button>
+              <p class="trait-desc" hidden>PLACEHOLDER: Write a short description of what it means to be brave.</p>
+            </li>
+            <li style="--fill: #1f6d93">
+              <button type="button" class="law-trait" aria-expanded="false" aria-controls="law-pop"><span class="label">Clean</span></button>
+              <p class="trait-desc" hidden>PLACEHOLDER: Write a short description of what it means to be clean.</p>
+            </li>
+            <li style="--fill: #6b4c8a">
+              <button type="button" class="law-trait" aria-expanded="false" aria-controls="law-pop"><span class="label">Reverent</span></button>
+              <p class="trait-desc" hidden>PLACEHOLDER: Write a short description of what it means to be reverent.</p>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -111,5 +161,6 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/fx.js"></script>
 </body>
 </html>
