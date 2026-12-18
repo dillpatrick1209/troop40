@@ -143,7 +143,7 @@ a { color: var(--green); }
   color: var(--tan);
   margin-bottom: 0.8rem;
 }
-.hero h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); margin: 0 0 0.6rem; line-height: 1.1; }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); margin: 0 0 1.8rem; line-height: 1.1; }
 .hero p { font-size: 1.2rem; max-width: 640px; margin: 0 auto 1.8rem; }
 
 .page-hero { background: linear-gradient(160deg, var(--green) 0%, var(--green-dark) 100%); color: var(--white); padding: 3.5rem 0; text-align: center; border-bottom: 5px solid var(--tan); }
@@ -995,3 +995,12 @@ details[open] summary::after { content: "+"; transform: rotate(135deg); }
 }
 @media (max-width: 760px) { .oath p br { display: none; } }
 .law-lead { margin: 0 0 .4rem; text-align: center; font-family: "Playfair Display", "Georgia", serif; font-style: italic; font-weight: 600; font-size: clamp(1.3rem, 2.4vw, 1.7rem); color: var(--navy); }
+
+/* ---------- Join page: "Who Can Join?" bullet list ---------- */
+.checklist { list-style: none; margin: 1rem 0 2.5rem; padding: 0; display: grid; gap: .6rem; }
+.checklist li { position: relative; padding-left: 2rem; font-size: 1.05rem; }
+.checklist li::before {
+  content: "\2713"; position: absolute; left: 0; top: .1rem; width: 1.35rem; height: 1.35rem;
+  display: grid; place-items: center; border-radius: 50%;
+  background: var(--green); color: var(--white); font-size: .8rem; font-weight: 700;
+}
