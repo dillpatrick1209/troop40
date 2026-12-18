@@ -217,11 +217,11 @@ content:
         type: string
       - name: details
         label: Details
-        description: What scouts and families need to know before the event. Shown on the Events page.
+        description: What scouts and families need to know before the event. Also shown on the Past Events page afterward if the recap is blank.
         type: text
       - name: recap
         label: Recap (after the event)
-        description: A few sentences about how it went. Shown on the Past Events page.
+        description: A few sentences about how it went. Replaces the details on the Past Events page.
         type: text
       - name: photos
         label: Photos

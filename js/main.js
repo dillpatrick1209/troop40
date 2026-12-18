@@ -333,7 +333,7 @@
         <p class="past-date">${esc(dateRange(ev))}</p>
         <h3>${esc(ev.title)}${tag(ev)}</h3>
         ${ev.location ? `<p class="event-meta">${esc(ev.location)}</p>` : ""}
-        ${ev.recap ? `<p class="recap">${richText(ev.recap)}</p>` : ""}
+        ${ev.recap || ev.details ? `<p class="recap">${richText(ev.recap || ev.details)}</p>` : ""}
         ${grid ? `<div class="photo-grid">${grid}</div>` : ""}
       </article>`;
   }
