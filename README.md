@@ -67,6 +67,17 @@ Also fill in the Eagle Scout count (`XX`) on the About page. Replace the three s
 
 **Scout Law descriptions.** Each trait on the About page shows a short description when clicked. In `about.html`, search for `PLACEHOLDER` and replace each of the 12 lines with your own words. Keep the text inside its `<p class="trait-desc" hidden>` tag.
 
+## Sign-up form (Join page)
+
+The sign-up form on the Join page emails each sign-up to the troop through [Formspree](https://formspree.io) (free for 50 sign-ups a month). One-time setup:
+
+1. Go to formspree.io and create a free account with the troop email address, then confirm the email.
+2. Click **New Form**, name it "Troop 40 sign-ups" and send submissions to the troop email.
+3. Copy the form's endpoint: it looks like `https://formspree.io/f/abcdwxyz`.
+4. In `join.html`, search for `YOUR_FORM_ID` and replace it with the ID part (`abcdwxyz`). Commit and push.
+
+Until this is done, the form shows a message asking people to email the troop instead. Sign-ups include youth names, phone numbers and addresses, so send them only to a troop leader's email and don't forward them around.
+
 ## Custom domain (later)
 
 1. Buy the domain from any registrar.

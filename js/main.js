@@ -434,6 +434,34 @@
       .catch(() => {}); // no photos: the plain green banner stays
   }
 
+  // ---------- Join page sign-up form ----------
+  // Sends the form to Formspree in the background and shows the result on the page.
+  function initSignup() {
+    const form = $(".signup");
+    if (!form) return;
+    const status = $(".form-status", form);
+    const button = $("button[type=submit]", form);
+    const say = (text, kind) => { status.textContent = text; status.className = `form-status ${kind || ""}`; };
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (form.action.includes("YOUR_FORM_ID")) {
+        say("The sign-up form isn't connected yet. Please email the troop instead.", "error");
+        return;
+      }
+      button.disabled = true;
+      say("Sending\u2026");
+      try {
+        const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+        if (!res.ok) throw new Error(res.statusText);
+        form.reset();
+        say("Thanks! Your sign-up was sent. A troop leader will be in touch soon.", "ok");
+      } catch (err) {
+        say("Something went wrong sending the form. Please try again, or email the troop.", "error");
+      }
+      button.disabled = false;
+    });
+  }
+
   // ---------- every page ----------
   document.addEventListener("DOMContentLoaded", () => {
     const toggle = $(".nav-toggle");
@@ -451,5 +479,6 @@
     initPreview();
     initCalendarPage();
     initPastPage();
+    initSignup();
   });
 })();

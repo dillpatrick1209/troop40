@@ -912,3 +912,31 @@ details[open] summary::after { content: "+"; transform: rotate(135deg); }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
   .sparks, .scroll-cue { display: none; }
 }
+
+/* ----- Join page sign-up form ----- */
+.signup {
+  display: grid; gap: 1.2rem; max-width: 780px;
+  background: var(--white); border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+  padding: 1.6rem 1.7rem 1.8rem;
+}
+.signup fieldset { display: grid; gap: .9rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+.signup legend { margin-bottom: .7rem; padding: 0; font-family: "Rockwell", "Roboto Slab", "Georgia", serif; font-size: 1.2rem; font-weight: 700; color: var(--green-dark); }
+.signup label { display: grid; gap: .3rem; font-size: .92rem; font-weight: 600; }
+.signup .optional { font-weight: 400; color: var(--muted); }
+.field-row { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.signup input, .signup textarea {
+  width: 100%; padding: .65rem .8rem;
+  font: inherit; font-weight: 400; color: var(--text);
+  background: #fdfcf8; border: 1.5px solid #cfc7b0; border-radius: 8px;
+  transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+.signup textarea { resize: vertical; }
+.signup input:focus, .signup textarea:focus { outline: none; background: var(--white); border-color: var(--green); box-shadow: 0 0 0 3px rgba(47, 79, 58, .18); }
+.signup .btn { justify-self: start; margin: .2rem 0 0; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.signup .btn:disabled { opacity: .6; cursor: wait; }
+.signup .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.form-status { margin: 0; font-weight: 600; }
+.form-status:empty { display: none; }
+.form-status.ok { color: var(--green); }
+.form-status.error { color: var(--red); }

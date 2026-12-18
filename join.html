@@ -64,29 +64,48 @@
       </div>
     </section>
 
-    <section class="alt">
+    <section class="alt" id="sign-up">
       <div class="container">
-        <h2>Questions Parents Ask</h2>
-        <details>
-          <summary>Does my child need any experience?</summary>
-          <p>No. Many scouts join without having been Cub Scouts. Older scouts teach new members the skills they need, starting with the basics.</p>
-        </details>
-        <details>
-          <summary>What does it cost?</summary>
-          <p>There is an annual Scouting America registration fee plus troop dues, and campouts have a small fee to cover food and campsites. Ask us for this year&rsquo;s numbers. We never want cost to keep a scout from joining.</p>
-        </details>
-        <details>
-          <summary>Does my child need a uniform or gear right away?</summary>
-          <p>Not for the first few meetings. We&rsquo;ll help you figure out what&rsquo;s actually needed before the first campout, and the troop has some shared gear to borrow.</p>
-        </details>
-        <details>
-          <summary>How much time does it take?</summary>
-          <p>Weekly Tuesday meetings during the school year, plus about one weekend campout a month. Scouts can take part as much as their schedules allow.</p>
-        </details>
-        <details>
-          <summary>How do you keep scouts safe?</summary>
-          <p>All adult leaders complete Scouting America Youth Protection Training, and we follow its two-deep leadership rules: no one-on-one contact between an adult and a scout.</p>
-        </details>
+        <h2>Sign Up</h2>
+        <p class="section-intro">Interested in joining? Fill this out and a troop leader will reach out with next steps. A parent or guardian should fill it in with the scout.</p>
+        <!-- Sign-up form: to receive sign-ups by email, replace YOUR_FORM_ID below with your
+             Formspree form ID (see README, "Sign-up form"). -->
+        <form class="signup" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <fieldset>
+            <legend>Scout</legend>
+            <div class="field-row">
+              <label>First name<input name="Scout first name" autocomplete="off" required></label>
+              <label>Last name<input name="Scout last name" autocomplete="off" required></label>
+            </div>
+            <div class="field-row">
+              <label>Age<input name="Scout age" type="number" min="10" max="17" inputmode="numeric" required></label>
+              <label>Grade<input name="Scout grade" placeholder="e.g. 6th"></label>
+              <label>School<input name="School"></label>
+            </div>
+            <label>Previous Scouting experience <span class="optional">(optional)</span>
+              <input name="Scouting experience" placeholder="e.g. Cub Scout Pack 123, earned Arrow of Light"></label>
+          </fieldset>
+          <fieldset>
+            <legend>Parent or guardian</legend>
+            <div class="field-row">
+              <label>Full name<input name="Parent name" autocomplete="name" required></label>
+              <label>Phone number<input name="Phone" type="tel" autocomplete="tel" required></label>
+            </div>
+            <label>Email<input name="email" type="email" autocomplete="email" required></label>
+            <label>Street address<input name="Street address" autocomplete="street-address" required></label>
+            <div class="field-row">
+              <label>Town<input name="Town" autocomplete="address-level2" value="Rockville Centre" required></label>
+              <label>State<input name="State" autocomplete="address-level1" value="NY" required></label>
+              <label>ZIP code<input name="ZIP" autocomplete="postal-code" inputmode="numeric" required></label>
+            </div>
+          </fieldset>
+          <label>Anything else we should know? <span class="optional">(optional)</span>
+            <textarea name="Notes" rows="4" placeholder="Questions, how you heard about us, allergies or needs to plan around"></textarea></label>
+          <input type="hidden" name="_subject" value="New Troop 40 sign-up">
+          <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn" type="submit">Send Sign-Up</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
 
