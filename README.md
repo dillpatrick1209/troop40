@@ -14,7 +14,7 @@ Events, photos and the home page slideshow are managed with **[Pages CMS](https:
 - Fill in *Last day* only for multi-day trips.
 - The event appears on the Calendar page, on the home page's "Coming Up" list, and in the calendar families subscribe to.
 
-**After an event:** open it again, upload **Photos** and write a short **Recap**, then **Save**. Once the event's date has passed it moves to the **Past Events** page automatically, with its photos.
+**After an event:** open it again, upload **Photos** and write a short **Recap**, then **Save**. Once the event's date has passed it moves to the **Past Events** page automatically, with its photos as a slideshow. The first photo is the cover: it is the one shown in the "What We Do" strip on the home page.
 
 **Change the home page slideshow:** **Home page slideshow** > add or remove photos > **Save**. Wide (landscape) photos look best.
 
@@ -42,7 +42,7 @@ scripts/build.py          Turns content/ into the files the site reads
 
 index.html        Home page (slideshow + next 3 events)
 events.html       Calendar: month view, upcoming events, subscribe links
-past-events.html  Past events with photo galleries
+past-events.html  Past events with photo slideshows
 about.html        Troop history + adult leaders
 join.html         How to join, parent FAQ, contact
 css/styles.css    All styling (colors are at the top)

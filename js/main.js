@@ -310,32 +310,72 @@
       scrollToHash();
 
       list.addEventListener("click", (e) => {
-        const b = e.target.closest("button[data-photo]");
-        if (!b || !viewer) return;
-        const ev = past.find((x) => x.id === b.closest(".past-event").dataset.id);
-        viewer.open(ev.photos, Number(b.dataset.photo), ev.title, b);
+        const b = e.target.closest(".past-photos button");
+        if (!b) return;
+        const box = b.parentElement;
+        if (b.dataset.step) {
+          box.classList.add("manual");
+          stepPhoto(box, Number(b.dataset.step));
+        } else if (viewer) {
+          const ev = past.find((x) => x.id === b.closest(".past-event").dataset.id);
+          viewer.open(ev.photos, Number(box.dataset.index), ev.title, b);
+        }
       });
+      autoplayPhotos(list);
     }).catch(() => loadError(list, "past events"));
   }
 
-  const MAX_THUMBS = 8;
+  // Photo window on the left (cover photo first), write-up on the right.
   function pastCard(ev) {
     const photos = ev.photos || [];
-    const shown = photos.slice(0, MAX_THUMBS);
-    const extra = photos.length - shown.length;
-    const grid = shown.map((p, i) => {
-      const more = i === shown.length - 1 && extra > 0 ? `<span class="photo-more">+${extra}</span>` : "";
-      return `<button type="button" data-photo="${i}" aria-label="Open photo ${i + 1} of ${photos.length}">` +
-        `<img src="${esc(encodeURI(p.thumb || p.src))}" alt="" loading="lazy">${more}</button>`;
+    const many = photos.length > 1;
+    const slides = photos.map((p, i) => {
+      const src = esc(encodeURI(p.thumb || p.src));
+      return `<img ${i ? "data-src" : "src"}="${src}" alt=""${i ? "" : ' class="active"'}>`; // the rest load when needed
     }).join("");
+    const show = photos.length ? `
+        <div class="past-photos" data-index="0">
+          <button type="button" class="past-open" aria-label="Open photo 1 of ${photos.length} from ${esc(ev.title)}">${slides}</button>
+          ${many ? `<button type="button" class="past-step prev" data-step="-1" aria-label="Previous photo">&#8249;</button>
+          <button type="button" class="past-step next" data-step="1" aria-label="Next photo">&#8250;</button>
+          <span class="past-count" aria-hidden="true">1 / ${photos.length}</span>` : ""}
+        </div>` : "";
     return `
-      <article class="past-event" id="ev-${esc(ev.id)}" data-id="${esc(ev.id)}" data-cat="${catSlug(ev.category)}">
-        <p class="past-date">${esc(dateRange(ev))}</p>
-        <h3>${esc(ev.title)}${tag(ev)}</h3>
-        ${ev.location ? `<p class="event-meta">${esc(ev.location)}</p>` : ""}
-        ${ev.recap || ev.details ? `<p class="recap">${richText(ev.recap || ev.details)}</p>` : ""}
-        ${grid ? `<div class="photo-grid">${grid}</div>` : ""}
+      <article class="past-event${show ? " has-photos" : ""}" id="ev-${esc(ev.id)}" data-id="${esc(ev.id)}" data-cat="${catSlug(ev.category)}">${show}
+        <div class="past-text">
+          <p class="past-date">${esc(dateRange(ev))}</p>
+          <h3>${esc(ev.title)}${tag(ev)}</h3>
+          ${ev.location ? `<p class="event-meta">${esc(ev.location)}</p>` : ""}
+          ${ev.recap || ev.details ? `<p class="recap">${richText(ev.recap || ev.details)}</p>` : ""}
+        </div>
       </article>`;
+  }
+
+  function stepPhoto(box, step) {
+    const imgs = box.querySelectorAll(".past-open img");
+    const load = (im) => { if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } };
+    const i = (Number(box.dataset.index) + step + imgs.length) % imgs.length;
+    box.dataset.index = i;
+    load(imgs[i]);
+    load(imgs[(i + 1) % imgs.length]); // get the next one ready
+    imgs.forEach((im, j) => im.classList.toggle("active", j === i));
+    const open = $(".past-open", box);
+    open.setAttribute("aria-label", open.getAttribute("aria-label").replace(/photo \d+/, `photo ${i + 1}`));
+    $(".past-count", box).textContent = `${i + 1} / ${imgs.length}`;
+  }
+
+  // Change photos every few seconds, but not while someone is looking closely,
+  // has used the arrows, or has asked their device for less motion.
+  function autoplayPhotos(list) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setInterval(() => {
+      if (document.hidden || !$("#lightbox").hidden) return;
+      list.querySelectorAll(".past-photos:not(.manual)").forEach((box) => {
+        const r = box.getBoundingClientRect();
+        const onScreen = r.bottom > 0 && r.top < innerHeight;
+        if ($(".past-step", box) && onScreen && !box.matches(":hover, :focus-within")) stepPhoto(box, 1);
+      });
+    }, 4500);
   }
 
   // ---------- photo viewer ----------

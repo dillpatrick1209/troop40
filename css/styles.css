@@ -473,11 +473,25 @@ button.cal-num:hover { background: var(--khaki); }
 .past-event h3 { margin: 0.2rem 0 0.2rem; color: var(--navy); font-size: 1.4rem; }
 .past-event .event-meta { margin: 0 0 0.6rem; color: var(--muted); }
 .past-event .recap { margin: 0.4rem 0 0; }
-.photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.5rem; margin-top: 1rem; }
-.photo-grid button { position: relative; aspect-ratio: 4 / 3; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: var(--khaki); cursor: zoom-in; }
-.photo-grid img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
-.photo-grid button:hover img { transform: scale(1.05); }
-.photo-more { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(15, 30, 20, 0.62); color: var(--white); font-size: 1.4rem; font-weight: 800; }
+.past-event.has-photos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.75rem; align-items: start; }
+.past-photos { position: relative; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: var(--khaki); }
+.past-open { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.past-open:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+.past-open img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s ease; }
+.past-open img.active { opacity: 1; }
+.past-step {
+  position: absolute; top: 50%; translate: 0 -50%; width: 2.6rem; height: 2.6rem; padding: 0 0 .2rem;
+  border: 0; border-radius: 50%; background: rgba(15, 30, 20, .55); color: var(--white);
+  font-size: 1.7rem; line-height: 1; cursor: pointer; transition: background-color .25s;
+}
+.past-step:is(:hover, :focus-visible) { background: var(--green-dark); }
+.past-step.prev { left: .6rem; }
+.past-step.next { right: .6rem; }
+.past-count {
+  position: absolute; right: .6rem; bottom: .6rem; padding: .15rem .6rem; border-radius: 999px;
+  background: rgba(15, 30, 20, .6); color: var(--white); font-size: .78rem; font-weight: 700; pointer-events: none;
+}
+@media (max-width: 760px) { .past-event.has-photos { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; } }
 
 /* ----- Photo viewer ----- */
 .lightbox { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; background: rgba(8, 14, 10, 0.94); }
@@ -651,16 +665,16 @@ h1 .word { display: inline-block; animation: word-in .9s cubic-bezier(.2, .9, .2
 .page-hero .container { position: relative; z-index: 2; }
 
 /* ----- Scroll reveal: content rises into place as it scrolls into view ----- */
-.fx :where(main section:not(.hero):not(.page-hero) :is(h2, .container > p, .section-intro, .table-heading, table, blockquote, details, .card, .info, .event, .past-event, .photo-grid button, .law li, .subscribe, .calendar, .heritage-emblem, .heritage-text > p, .year-filter, .cta .container > *), .site-footer .footer-grid > div):not(.in) {
+.fx :where(main section:not(.hero):not(.page-hero) :is(h2, .container > p, .section-intro, .table-heading, table, blockquote, details, .card, .info, .event, .past-event, .law li, .subscribe, .calendar, .heritage-emblem, .heritage-text > p, .year-filter, .cta .container > *), .site-footer .footer-grid > div):not(.in) {
   opacity: 0; transform: translateY(34px);
 }
-.fx :where(main section .heritage-emblem, main section .photo-grid button, main section .law li):not(.in) { transform: scale(.6); }
+.fx :where(main section .heritage-emblem, main section .law li):not(.in) { transform: scale(.6); }
 .fx :where(main section .event):not(.in) { transform: translateX(-44px); }
-.fx :where(main section:not(.hero):not(.page-hero) :is(h2, .container > p, .section-intro, .table-heading, table, blockquote, details, .card, .info, .event, .past-event, .photo-grid button, .law li, .subscribe, .calendar, .heritage-emblem, .heritage-text > p, .year-filter, .cta .container > *), .site-footer .footer-grid > div).in:not(.done) {
+.fx :where(main section:not(.hero):not(.page-hero) :is(h2, .container > p, .section-intro, .table-heading, table, blockquote, details, .card, .info, .event, .past-event, .law li, .subscribe, .calendar, .heritage-emblem, .heritage-text > p, .year-filter, .cta .container > *), .site-footer .footer-grid > div).in:not(.done) {
   transition: opacity .8s var(--ease-out) var(--d, 0s), transform .9s cubic-bezier(.2, .8, .25, 1.12) var(--d, 0s);
 }
 /* If the effects script never loads, show everything anyway */
-.fx:not(.fx-ready) :where(main section:not(.hero):not(.page-hero) :is(h2, .container > p, .section-intro, .table-heading, table, blockquote, details, .card, .info, .event, .past-event, .photo-grid button, .law li, .subscribe, .calendar, .heritage-emblem, .heritage-text > p, .year-filter, .cta .container > *), .site-footer .footer-grid > div):not(.in) {
+.fx:not(.fx-ready) :where(main section:not(.hero):not(.page-hero) :is(h2, .container > p, .section-intro, .table-heading, table, blockquote, details, .card, .info, .event, .past-event, .law li, .subscribe, .calendar, .heritage-emblem, .heritage-text > p, .year-filter, .cta .container > *), .site-footer .footer-grid > div):not(.in) {
   animation: fx-failsafe 0s 3s forwards;
 }
 @keyframes fx-failsafe { to { opacity: 1; transform: none; } }
@@ -847,13 +861,6 @@ h2::after { transition: width .8s var(--ease-out) .35s; }
 }
 .cal-day-panel:not([hidden]) { animation: rise-in .35s var(--ease-out); }
 
-.photo-grid button::after {
-  content: ""; position: absolute; inset: 0;
-  background: rgba(15, 30, 20, .3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M16.5 16.5L21 21M11 8v6M8 11h6'/%3E%3C/svg%3E") center / 30px no-repeat;
-  opacity: 0; transform: scale(1.2);
-  transition: opacity .25s, transform .3s var(--spring);
-}
-.photo-grid button:hover::after { opacity: 1; transform: none; }
 .lightbox:not([hidden]) { animation: fade-in .3s ease; }
 .lightbox img.swap { animation: img-in .45s var(--ease-out); }
 @keyframes img-in { from { opacity: 0; transform: scale(.92); } }

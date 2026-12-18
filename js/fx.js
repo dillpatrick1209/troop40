@@ -10,7 +10,7 @@
 
   // Elements that rise into view on scroll. Keep in step with the
   // "Scroll reveal" rules in css/styles.css.
-  const REVEAL = "main section:not(.hero):not(.page-hero) :is(h2, .container > p, .section-intro, .table-heading, table, blockquote, details, .card, .info, .event, .past-event, .photo-grid button, .law li, .subscribe, .calendar, .heritage-emblem, .heritage-text > p, .year-filter, .cta .container > *), .site-footer .footer-grid > div";
+  const REVEAL = "main section:not(.hero):not(.page-hero) :is(h2, .container > p, .section-intro, .table-heading, table, blockquote, details, .card, .info, .event, .past-event, .law li, .subscribe, .calendar, .heritage-emblem, .heritage-text > p, .year-filter, .cta .container > *), .site-footer .footer-grid > div";
 
   // ---------- scroll progress bar, header, back-to-top, banner parallax ----------
   function initScroll() {

@@ -225,7 +225,7 @@ content:
         type: text
       - name: photos
         label: Photos
-        description: Shown on the Past Events page once the event is over. Use first names only, and only post scouts whose parents have given permission.
+        description: The first photo is the cover, shown on the home page. All of them play as a slideshow on the Past Events page once the event is over. Use first names only, and only post scouts whose parents have given permission.
         type: image
         options:
           multiple: true
