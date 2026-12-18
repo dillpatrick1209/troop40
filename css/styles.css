@@ -1002,3 +1002,15 @@ details[open] summary::after { content: "+"; transform: rotate(135deg); }
   display: grid; place-items: center; border-radius: 50%;
   background: var(--green); color: var(--white); font-size: .8rem; font-weight: 700;
 }
+
+/* ---------- Inner pages: big patch on the left, hanging into the green title band ---------- */
+.inner .logo { order: -1; width: 129px; margin: 0 1.1rem 0 0; }
+.inner .logo img { left: 0; right: auto; top: -6px; height: 160px; transform-origin: 0 0; }
+.inner .site-header.scrolled .logo img { scale: .4; translate: 0 4px; }
+.inner .site-header.scrolled .logo:hover img { scale: .44; }
+@media (max-width: 760px) {
+  .inner .logo { width: 73px; margin: 0 .7rem 0 0; }
+  .inner .logo img { top: -4px; height: 90px; }
+  .inner .site-header.scrolled .logo img { scale: .62; translate: 0 2px; }
+  .inner .site-header.scrolled .logo:hover img { scale: .66; }
+}
