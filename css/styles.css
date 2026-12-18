@@ -975,3 +975,26 @@ details[open] summary::after { content: "+"; transform: rotate(135deg); }
   .roll.rolling .roll-track { animation: none; }
 }
 @media (max-width: 760px) { .roll-card { flex-basis: 210px; } }
+
+/* ---------- About page: Scout Oath above the Scout Law pills ---------- */
+blockquote.oath {
+  position: relative; max-width: 820px; margin: 0 auto 2.75rem; padding: 1rem 1.5rem 0;
+  background: none; border: 0; border-radius: 0; text-align: center;
+}
+blockquote.oath p {
+  margin: 0; font-family: "Playfair Display", "Georgia", serif; font-style: italic; font-weight: 500;
+  font-size: clamp(1.45rem, 3.2vw, 2.25rem); line-height: 1.45; color: var(--green-dark);
+}
+blockquote.oath::before {
+  content: "\201C"; position: absolute; top: -2.2rem; left: 50%; translate: -50% 0;
+  font-family: "Playfair Display", "Georgia", serif; font-size: 7rem; line-height: 1; color: var(--red); opacity: .25;
+}
+blockquote.oath cite {
+  display: block; margin-top: 1.2rem; font-style: normal; font-size: .85rem; font-weight: 700;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--red);
+}
+blockquote.oath cite::before, blockquote.oath cite::after {
+  content: ""; display: inline-block; width: 2.5rem; height: 2px; margin: 0 .8rem; vertical-align: middle; background: var(--tan);
+}
+@media (max-width: 760px) { blockquote.oath p br { display: none; } }
+.law-lead { margin: 0 0 .4rem; text-align: center; font-family: "Playfair Display", "Georgia", serif; font-style: italic; font-weight: 600; font-size: clamp(1.3rem, 2.4vw, 1.7rem); color: var(--navy); }

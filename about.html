@@ -10,6 +10,9 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window){document.documentElement.classList.add("fx");try{if(!sessionStorage.t40logo){sessionStorage.t40logo=1;document.documentElement.classList.add("logo-intro")}}catch(e){}}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600&display=swap">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -48,12 +51,13 @@
       </div>
     </section>
 
-    <section class="alt">
+    <section class="alt" aria-label="Scout Oath and Scout Law">
       <div class="container">
-        <h2>What We Stand For</h2>
-        <p>Every meeting opens with the Scout Oath and Scout Law. They&rsquo;re the values our scouts try to live by, in the woods and at home.</p>
-        <blockquote>On my honor I will do my best to do my duty to God and my country and to obey the Scout Law; to help other people at all times; to keep myself physically strong, mentally awake, and morally straight.</blockquote>
-        <p><strong>A Scout is&hellip;</strong> <span class="law-hint">Tap a trait to see what it means to us.</span></p>
+        <blockquote class="oath">
+          <p>On my honor I will do my best<br> to do my duty to God and my country<br> and to obey the Scout Law;<br> to help other people at all times;<br> to keep myself physically strong,<br> mentally awake, and morally straight.</p>
+          <cite>The Scout Oath</cite>
+        </blockquote>
+        <p class="law-lead">A Scout is&hellip;</p>
         <!-- Scout Law descriptions: replace each PLACEHOLDER line below with your own words. -->
         <div class="law-wrap">
           <ul class="law">
