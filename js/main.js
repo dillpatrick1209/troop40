@@ -116,6 +116,38 @@
     });
   }
 
+  // ---------- home page: rolling strip of past events ----------
+  // Shows the placeholder cards in index.html until past events are logged.
+  function initRoll() {
+    const roll = $("#past-roll");
+    if (!roll) return;
+    const track = $(".roll-track", roll);
+    const start = () => {
+      const cards = [...track.children];
+      if (!cards.length) return;
+      // Repeat the cards to fill a wide screen, then double them so the loop is seamless.
+      let set = cards.map((c) => c.outerHTML);
+      while (set.length < 6) set = set.concat(cards.map((c) => c.outerHTML));
+      const copy = set.map((h) => h.replace("<a ", '<a tabindex="-1" aria-hidden="true" '));
+      track.innerHTML = set.join("") + copy.join("");
+      roll.style.setProperty("--roll-time", `${set.length * 6}s`);
+      roll.classList.add("rolling");
+    };
+    loadEvents().then((events) => {
+      const past = events.filter((ev) => !isUpcoming(ev)).reverse().slice(0, 12);
+      if (past.length) {
+        track.innerHTML = past.map((ev) => {
+          const p = (ev.photos || [])[0];
+          const photo = p ? `<img src="${esc(encodeURI(p.thumb || p.src))}" alt="" loading="lazy">`
+            : `<span aria-hidden="true">&#9978;</span>`;
+          return `<a class="roll-card" href="${esc(eventHref(ev))}" data-cat="${catSlug(ev.category)}">` +
+            `<div class="roll-photo">${photo}</div><div class="roll-text">` +
+            `<span class="roll-date">${esc(dateRange(ev))}</span><h3>${esc(ev.title)}</h3></div></a>`;
+        }).join("");
+      }
+    }).catch(() => {}).finally(start);
+  }
+
   // ---------- calendar page ----------
   function initCalendarPage() {
     const cal = $("#calendar");
@@ -477,6 +509,7 @@
 
     initSlideshow();
     initPreview();
+    initRoll();
     initCalendarPage();
     initPastPage();
     initSignup();
