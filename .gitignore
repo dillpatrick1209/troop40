@@ -5,3 +5,9 @@ data/
 calendar.ics
 images/thumbs/
 _site/
+
+# Local Claude Code notes
+CLAUDE.md
+
+# Python virtual environment
+.venv/
