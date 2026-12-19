@@ -125,7 +125,7 @@
   // ---------- cards tilt toward the mouse ----------
   function initTilt() {
     if (reduce || !window.matchMedia("(hover: hover)").matches) return;
-    for (const card of $$(".card")) {
+    for (const card of $$(".card:not(.still)")) {
       card.addEventListener("pointermove", (e) => {
         const r = card.getBoundingClientRect();
         const px = (e.clientX - r.left) / r.width;
