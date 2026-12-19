@@ -51,19 +51,6 @@
   }
 
   // ---------- content rises into place as it scrolls into view ----------
-  function countUp(el) {
-    const to = Number(el.dataset.count);
-    const from = Number(el.dataset.from || 0);
-    if (!Number.isFinite(to)) return;
-    const start = performance.now();
-    const step = (now) => {
-      const t = Math.min(1, (now - start) / 1400);
-      el.textContent = String(Math.round(from + (to - from) * (1 - Math.pow(1 - t, 3))));
-      if (t < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }
-
   function initReveal() {
     if (reduce || !root.classList.contains("fx")) return;
     const io = new IntersectionObserver((entries) => {
@@ -73,7 +60,6 @@
         const delay = Math.min(i, 9) * 0.08; // things revealed together arrive one after another
         el.style.setProperty("--d", `${delay}s`);
         el.classList.add("in");
-        $$("[data-count]", el).forEach(countUp);
         setTimeout(() => el.classList.add("done"), (delay + 1) * 1000);
       });
     }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
@@ -146,8 +132,6 @@
         const py = (e.clientY - r.top) / r.height;
         card.style.transform = `perspective(900px) rotateX(${((0.5 - py) * 12).toFixed(2)}deg) ` +
           `rotateY(${((px - 0.5) * 14).toFixed(2)}deg) translateY(-6px)`;
-        card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
-        card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
         card.classList.add("tilting");
       });
       card.addEventListener("pointerleave", () => {

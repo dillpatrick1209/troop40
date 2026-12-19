@@ -517,7 +517,7 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (form.action.includes("YOUR_FORM_ID")) {
-        say("The sign-up form isn't connected yet. Please email the troop instead.", "error");
+        say("The sign-up form isn't connected yet. Please email RVCTroop40scouts@gmail.com instead.", "error");
         return;
       }
       button.disabled = true;
@@ -528,7 +528,7 @@
         form.reset();
         say("Thanks! Your sign-up was sent. A troop leader will be in touch soon.", "ok");
       } catch (err) {
-        say("Something went wrong sending the form. Please try again, or email the troop.", "error");
+        say("Something went wrong sending the form. Please try again, or email RVCTroop40scouts@gmail.com.", "error");
       }
       button.disabled = false;
     });

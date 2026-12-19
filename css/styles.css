@@ -6,7 +6,6 @@
   --khaki: #e9e1cc;
   --tan: #c8b98f;
   --navy: #1d2f4a;
-  --blue: #1f62c7;
   --red: #a63a2b;
   --text: #222;
   --muted: #5c5c5c;
@@ -477,7 +476,7 @@ button.cal-num:hover { background: var(--khaki); }
 .past-event.has-photos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.45rem; align-items: start; }
 .past-photos { position: relative; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: var(--khaki); }
 .past-open { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
-.past-open:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+.past-open:focus-visible { outline: 3px solid var(--green); outline-offset: -3px; }
 .past-open img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s ease; }
 .past-open img.active { opacity: 1; }
 .past-step {
@@ -571,7 +570,6 @@ html { scrollbar-color: var(--green) #ece6d6; }
 @keyframes rise-in { from { opacity: 0; transform: translateY(26px); } }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes word-in { from { opacity: 0; transform: translateY(.55em) rotate(5deg) scale(.9); filter: blur(8px); } }
-@keyframes spin { to { transform: rotate(360deg); } }
 
 /* ----- Scroll progress bar + header ----- */
 .scroll-progress {
@@ -591,7 +589,7 @@ html { scrollbar-color: var(--green) #ece6d6; }
 }
 .site-header.scrolled .nav-bar { padding: .45rem 0; }
 .brand { transition: text-shadow .3s; }
-.brand:hover { text-shadow: 0 0 18px rgba(243, 220, 143, .8); }
+.brand:hover { text-shadow: 0 0 14px rgba(243, 220, 143, .25); }
 .nav-links a { position: relative; transition: color .2s; }
 .nav-links a::after {
   content: ""; position: absolute; left: 50%; right: 50%; bottom: -6px;
@@ -631,18 +629,18 @@ h1 .word { display: inline-block; animation: word-in .9s cubic-bezier(.2, .9, .2
 /* Flashlight glow that follows the mouse over the home banner */
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 40%), rgba(255, 214, 140, .16), transparent 60%);
+  background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 40%), rgba(255, 214, 140, .05), transparent 60%);
   opacity: 0; transition: opacity .5s;
 }
 .hero.lit::before { opacity: 1; }
 
-/* Bouncing "scroll down" arrow */
+/* "Scroll down" arrow (stays still) */
 .scroll-cue {
   position: absolute; left: 50%; bottom: 82px; z-index: 3;
   width: 34px; height: 34px; margin-left: -17px;
   display: grid; place-items: center;
   border-radius: 50%; border: 2px solid rgba(255, 255, 255, .55);
-  animation: rise-in .8s var(--ease-out) 1.3s backwards;
+  animation: fade-in .8s ease 1.3s backwards;
   transition: border-color .2s, background-color .2s;
 }
 .scroll-cue:hover { border-color: var(--white); background: rgba(255, 255, 255, .12); }
@@ -650,9 +648,7 @@ h1 .word { display: inline-block; animation: word-in .9s cubic-bezier(.2, .9, .2
   width: 9px; height: 9px; margin-top: -4px;
   border-right: 2px solid var(--white); border-bottom: 2px solid var(--white);
   transform: rotate(45deg);
-  animation: cue-bounce 1.6s ease-in-out infinite;
 }
-@keyframes cue-bounce { 50% { transform: translateY(5px) rotate(45deg); } }
 
 /* Topographic lines drifting behind the page banners */
 .page-hero { position: relative; overflow: hidden; }
@@ -669,7 +665,8 @@ h1 .word { display: inline-block; animation: word-in .9s cubic-bezier(.2, .9, .2
 .fx :where(main section:not(.hero):not(.page-hero) :is(h2, .container > p, .section-intro, .table-heading, table, blockquote, details, .card, .info, .event, .past-event, .law li, .subscribe, .calendar, .heritage-emblem, .heritage-text > p, .year-filter, .cta .container > *), .site-footer .footer-grid > div):not(.in) {
   opacity: 0; transform: translateY(34px);
 }
-.fx :where(main section .heritage-emblem, main section .law li):not(.in) { transform: scale(.6); }
+.fx :where(main section .heritage-emblem):not(.in) { transform: none; }
+.fx :where(main section .law li):not(.in) { transform: scale(.6); }
 .fx :where(main section .event):not(.in) { transform: translateX(-44px); }
 .fx :where(main section:not(.hero):not(.page-hero) :is(h2, .container > p, .section-intro, .table-heading, table, blockquote, details, .card, .info, .event, .past-event, .law li, .subscribe, .calendar, .heritage-emblem, .heritage-text > p, .year-filter, .cta .container > *), .site-footer .footer-grid > div).in:not(.done) {
   transition: opacity .8s var(--ease-out) var(--d, 0s), transform .9s cubic-bezier(.2, .8, .25, 1.12) var(--d, 0s);
@@ -717,7 +714,7 @@ h2::after { transition: width .8s var(--ease-out) .35s; }
   70%, 100% { box-shadow: 0 0 0 16px rgba(255, 255, 255, 0); }
 }
 
-/* ----- Scout Law: a trait turns blue on hover and opens its description on click ----- */
+/* ----- Scout Law: a trait fills with green on hover and opens its description on click ----- */
 .law { gap: .55rem; }
 .law-hint { color: var(--muted); font-weight: 400; font-size: .95rem; margin-left: .3rem; }
 .law li { --fill: var(--green); }
@@ -732,16 +729,16 @@ h2::after { transition: width .8s var(--ease-out) .35s; }
   transition: background-color .35s var(--ease-out), border-color .35s var(--ease-out), color .35s var(--ease-out), box-shadow .35s var(--ease-out), transform .35s var(--ease-out);
 }
 .law-trait:is(:focus-visible, [aria-expanded="true"]) {
-  background-color: var(--blue); border-color: var(--blue); color: var(--white);
+  background-color: var(--green); border-color: var(--green); color: var(--white);
   transform: translateY(-2px);
-  box-shadow: 0 10px 20px -12px var(--blue);
+  box-shadow: 0 10px 20px -12px var(--green);
 }
 /* Only devices with a mouse get the hover colour, so a tap on a phone doesn't leave it stuck on */
 @media (hover: hover) {
   .law-trait:hover {
-    background-color: var(--blue); border-color: var(--blue); color: var(--white);
+    background-color: var(--green); border-color: var(--green); color: var(--white);
     transform: translateY(-2px);
-    box-shadow: 0 10px 20px -12px var(--blue);
+    box-shadow: 0 10px 20px -12px var(--green);
   }
 }
 .law-trait:active { transform: none; }
@@ -772,7 +769,7 @@ h2::after { transition: width .8s var(--ease-out) .35s; }
   margin: 22px 0 26px;
   padding: 1.25rem 3.5rem 1.4rem 1.5rem;
   background: var(--white);
-  border-top: 5px solid var(--blue);
+  border-top: 5px solid var(--green);
   border-radius: 14px;
   box-shadow: 0 14px 30px -18px rgba(20, 30, 25, .5);
   opacity: 0; transform: translateY(-10px);
@@ -782,14 +779,14 @@ h2::after { transition: width .8s var(--ease-out) .35s; }
 /* Little arrow pointing up at the chosen trait, when all twelve are on one line */
 .law-panel-card::before {
   content: ""; position: absolute; top: -14px; left: var(--arrow-x, 50%);
-  border: 9px solid transparent; border-top: 0; border-bottom-color: var(--blue);
+  border: 9px solid transparent; border-top: 0; border-bottom-color: var(--green);
   transform: translateX(-50%);
   transition: left .45s var(--ease-out);
 }
 .law-panel-card.snap::before { transition: none; }
 @media (max-width: 979px) { .law-panel-card::before { display: none; } }
 .law-panel-kicker { margin: 0; color: var(--muted); font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-.law-panel h3 { margin: .1rem 0 .45rem; color: var(--blue); font-size: 1.7rem; }
+.law-panel h3 { margin: .1rem 0 .45rem; color: var(--green); font-size: 1.7rem; }
 .law-panel-body { max-width: 70ch; }
 .law-panel-content.swap { animation: law-swap .45s var(--ease-out); }
 @keyframes law-swap { from { opacity: 0; transform: translateY(6px); } }
@@ -802,15 +799,8 @@ h2::after { transition: width .8s var(--ease-out) .35s; }
 }
 .law-panel-close:hover { transform: rotate(90deg); background: #e6e0cf; }
 
-/* ----- Cards tilt toward the mouse, with a glare ----- */
+/* ----- Cards tilt toward the mouse ----- */
 .card { position: relative; overflow: hidden; }
-.card::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .7), transparent 48%);
-  mix-blend-mode: soft-light;
-  opacity: 0; transition: opacity .3s;
-}
-.card.tilting::after { opacity: 1; }
 .card.tilting { transition: transform .12s linear, box-shadow .2s; box-shadow: 0 24px 40px -18px rgba(0, 0, 0, .35); }
 .card .icon { display: inline-block; transition: transform .45s var(--spring); }
 .card:hover .icon { transform: scale(1.3) rotate(-12deg); }
@@ -818,7 +808,7 @@ h2::after { transition: width .8s var(--ease-out) .35s; }
 .info { transition: transform .25s, box-shadow .25s, border-left-width .25s; }
 .info:hover { border-left-width: 10px; box-shadow: 0 14px 28px -16px rgba(0, 0, 0, .4); transform: translateY(-3px); }
 
-/* ----- First Eagle Scout band: twinkling stars and a floating badge ----- */
+/* ----- First Eagle Scout band: faintly twinkling stars and a still badge ----- */
 .heritage { position: relative; overflow: hidden; }
 .heritage::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -830,18 +820,16 @@ h2::after { transition: width .8s var(--ease-out) .35s; }
     radial-gradient(1.5px 1.5px at 91% 30%, rgba(255, 255, 255, .6), transparent),
     radial-gradient(1px 1px at 46% 48%, rgba(255, 255, 255, .5), transparent);
   background-size: 360px 220px;
-  animation: twinkle 3.5s ease-in-out infinite alternate;
+  animation: twinkle 8s ease-in-out infinite alternate;
 }
-@keyframes twinkle { from { opacity: .35; } to { opacity: 1; } }
+@keyframes twinkle { from { opacity: .45; } to { opacity: .7; } }
 .heritage .container { position: relative; z-index: 1; }
 .heritage-emblem { padding: 18px; }
-.heritage-badge { position: relative; animation: badge-float 5s ease-in-out infinite; }
+.heritage-badge { position: relative; }
 .heritage-badge::before {
   content: ""; position: absolute; inset: -18px;
   border: 2px dashed rgba(200, 185, 143, .6); border-radius: 50%;
-  animation: spin 24s linear infinite;
 }
-@keyframes badge-float { 50% { transform: translateY(-9px) rotate(-3deg); } }
 
 /* ----- Events, calendar and galleries ----- */
 .event:hover { transform: translateX(6px); }
@@ -1011,7 +999,7 @@ details[open] summary::after { content: "+"; transform: rotate(135deg); }
   background: var(--green); color: var(--white); font-size: .8rem; font-weight: 700;
 }
 
-/* ---------- Inner pages: big patch on the left, hanging into the green title band ---------- */
+/* ---------- Every page: big patch on the left, hanging into the banner ---------- */
 .inner .logo { order: -1; width: 129px; margin: 0 1.1rem 0 0; }
 .inner .logo img { left: 0; right: auto; top: -6px; height: 160px; transform-origin: 0 0; }
 .inner .site-header.scrolled .logo img { scale: .4; translate: 0 4px; }

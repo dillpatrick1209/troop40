@@ -57,13 +57,7 @@ The build creates these (they aren't saved in the repo): `data/events.json`, `da
 
 ## Still to fill in
 
-Search and replace this across the pages (VS Code: Cmd + Shift + H):
-
-| Placeholder           | Replace with     |
-|-----------------------|------------------|
-| `troop40@example.com` | your troop email |
-
-Also fill in the Eagle Scout count (`XX`) on the About page. Replace the three sample events (Winter Campout, Food Drive, Court of Honor) in Pages CMS.
+**Eagle Scout count.** Fill in the number (`XX`) on the About page.
 
 **Scout Law descriptions.** Each trait on the About page shows a short description when clicked. In `about.html`, search for `PLACEHOLDER` and replace each of the 12 lines with your own words. Keep the text inside its `<p class="trait-desc" hidden>` tag.
 
