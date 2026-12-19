@@ -38,6 +38,8 @@ content/slideshow.json    Home page slideshow photos (written by Pages CMS)
 images/uploads/           Uploaded photos
 .pages.yml                The Pages CMS forms (fields, labels, photo folder)
 scripts/build.py          Turns content/ into the files the site reads
+requirements.txt          Python packages the build uses (Pillow)
+.python-version           Python version for local builds (3.12)
 .github/workflows/deploy.yml  Runs the build and publishes the site on every save
 
 index.html        Home page (slideshow + next 3 events)
@@ -51,7 +53,30 @@ js/main.js        Calendar, galleries, slideshow, mobile menu
 
 The build creates these (they aren't saved in the repo): `data/events.json`, `data/slideshow.json`, `calendar.ics` (the subscribable calendar feed), `data/ics/` (one "add to calendar" file per event) and `images/thumbs/` (small gallery copies of photos).
 
-**Preview on your computer:** run `python3 scripts/build.py`, then in VS Code right-click `index.html` > "Open with Live Server". (Optional: `pip install pillow` first, so the build also makes thumbnails.)
+## Preview on your computer
+
+You only need this to see changes before they go live. Pages CMS users can skip it.
+
+**One-time setup.** The build needs Python 3.10 or newer; this project uses 3.12, the same as the GitHub workflow. [uv](https://docs.astral.sh/uv/) installs it for this project only, without touching the Python that comes with your computer.
+
+1. Install uv: `brew install uv` (Mac) or `winget install astral-sh.uv` (Windows).
+2. In a terminal, in the project folder, run:
+   ```
+   uv venv
+   uv pip install -r requirements.txt
+   ```
+   uv reads `.python-version` and downloads Python 3.12 if needed. The `.venv/` folder it creates stays on your computer and is not saved in the repo.
+3. In VS Code: **Cmd+Shift+P** (Mac) or **Ctrl+Shift+P** (Windows) > **Python: Select Interpreter** > pick the one marked `.venv`.
+
+**Each time you preview:**
+
+1. Build the data files: `uv run python scripts/build.py`
+2. Start a local web server: `uv run python -m http.server 8000` (leave it running; open a second terminal for anything else).
+3. Open **http://localhost:8000** in your browser. Refresh after each change; press **Ctrl+C** in the server's terminal to stop it.
+
+Instead of steps 2 and 3 you can install the **Live Server** extension in VS Code (by Ritwick Dey), then right-click `index.html` > **Open with Live Server**. It reloads the page on every save.
+
+**Don't open `index.html` straight from disk** (double-clicking it, or "Open in Integrated Browser"). Browsers block the page from loading its data files that way, so the home page shows a plain green banner and placeholder cards instead of photos and events. The address must start with `http://`, not `file://`.
 
 **Pull before you edit locally.** Pages CMS saves straight to GitHub, so in VS Code click **Sync Changes** before making your own edits.
 
