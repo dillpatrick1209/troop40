@@ -1,0 +1,9 @@
+{
+  "title": "Foo",
+  "category": "Campout",
+  "date": "2026-12-01",
+  "start_time": "05:00",
+  "end_time": "05:15",
+  "location": "Foo",
+  "details": "Lorem ipsum"
+}
